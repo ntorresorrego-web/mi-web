@@ -98,6 +98,8 @@
   }
   </script>
 
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -108,6 +110,7 @@
 
   <script>
     tailwind.config = {
+      future: { hoverOnlyWhenSupported: true },
       theme: {
         extend: {
           fontFamily: {
@@ -130,7 +133,7 @@
   </script>
 
   <style>
-    /* ---------- Variables de diseño (DESIGN.md adaptado a la marca) ---------- */
+    /* ---------- Variables de diseño ---------- */
     :root {
       --bg-primary: #FFFFFF;
       --bg-secondary: #F5F5F7;
@@ -138,18 +141,26 @@
       --text-primary: #181A1D;
       --text-secondary: #4D4D4D;
       --text-on-dark: #F5F5F7;
+      --muted: #6E6E73;
+      --muted-on-dark: #A1A1A6;
       --separator: #E4E4E5;
-      --accent-primary: #991B1E;   /* Único acento institucional */
+      --accent-primary: #991B1E;   /* Único acento institucional: botones, enlaces y foco */
       --accent-hover: #7A1417;
       --focus-halo: rgba(153, 27, 30, 0.18);
       --radius-control: 6px;
       --radius-card: 12px;
-      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-      /* Tipografía: Libre Baskerville solo en títulos principales (H1/H2) y en el logotipo (SVG);
-         el resto (cuerpo, menús, H3) usa la tipografía del sistema. */
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);          /* cambios de color */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entradas y respuesta al tacto */
+      /* Libre Baskerville solo en títulos principales (H1/H2), frases destacadas y logotipo (SVG). */
       --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
       --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
       --font-heading: var(--font-body);
+    }
+
+    /* Página continua: el encabezado fijo se compensa en todos los enlaces internos */
+    html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
     }
 
     body {
@@ -163,14 +174,21 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Escala tipográfica (escritorio -> móvil) */
-    .h-display, .h-section { font-family: var(--font-display); font-weight: 400; }
+    /* ---------- Escala tipográfica ---------- */
+    .h-display, .h-section, .font-display { font-family: var(--font-display); font-weight: 400; }
     .h-sub { font-family: var(--font-heading); font-weight: 600; }
     .h-display { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.25rem); line-height: 1.12; letter-spacing: -0.015em; }
     .h-section { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.18; letter-spacing: -0.01em; }
     .h-sub     { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.22; letter-spacing: -0.01em; }
 
-    /* Encabezado traslúcido, sin sombra */
+    .eyebrow, .eyebrow-dark {
+      font-size: 12px; font-weight: 600; line-height: 1.4;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .eyebrow { color: var(--muted); }
+    .eyebrow-dark { color: var(--muted-on-dark); }
+
+    /* ---------- Encabezado ---------- */
     .glass-header {
       background-color: rgba(255, 255, 255, 0.78);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -178,181 +196,96 @@
       border-bottom: 1px solid var(--separator);
     }
 
-    /* Portada: fondo liso de respaldo y un único velo oscuro (contraste >= 4,5:1 aun sobre blanco puro) */
+    /* ---------- Portada ---------- */
     .hero-fallback-bg { background-color: #1c1c1e; }
     .hero-veil { background-color: rgba(20, 22, 24, 0.66); }
 
-    .hero-slide-content {
-      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    /* ---------- Botones: respuesta inmediata al presionar ---------- */
+    .btn-primary, .btn-secondary, .link-on-dark, .filter-pill {
+      -webkit-tap-highlight-color: transparent;
     }
-    .hero-slide-content.is-fading {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    /* Botón principal y enlace secundario sobre fondo oscuro */
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 24px;
       border-radius: var(--radius-control);
-      background-color: var(--accent-primary);
-      color: #FFFFFF;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.25;
-      transition: background-color 0.2s var(--ease);
+      background-color: var(--accent-primary); color: #FFFFFF;
+      font-size: 16px; font-weight: 600; line-height: 1.25;
+      transition: background-color 200ms var(--ease), transform 160ms var(--ease-out);
     }
-    .btn-primary:hover { background-color: var(--accent-hover); }
-
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 20px;
-      border: 1px solid var(--accent-primary);
-      border-radius: var(--radius-control);
-      background-color: transparent;
-      color: var(--accent-primary);
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.25;
-      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 10px 20px;
+      border: 1px solid var(--accent-primary); border-radius: var(--radius-control);
+      background-color: transparent; color: var(--accent-primary);
+      font-size: 14px; font-weight: 600; line-height: 1.25;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 160ms var(--ease-out);
     }
-    .btn-secondary:hover { background-color: var(--accent-primary); color: #FFFFFF; }
-
     .link-on-dark {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--text-on-dark);
-      font-size: 16px;
-      font-weight: 500;
-      text-align: left;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 5px;
-      transition: color 0.2s var(--ease);
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: var(--text-on-dark); font-size: 16px; font-weight: 500; text-align: left;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+      transition: color 200ms var(--ease), transform 160ms var(--ease-out);
     }
-    .link-on-dark:hover { color: #FFFFFF; text-decoration-thickness: 2px; }
-
-    /* En la portada el indicador activo es claro (el rojo no contrasta sobre fondo oscuro) */
-    [role="tab"].border-crimson { border-color: var(--text-on-dark); }
-    /* Pestañas inactivas: texto claro con contraste >= 4,5:1 incluso sobre el punto más claro de la foto */
-    [role="tab"][aria-selected="false"] { color: rgba(245, 245, 247, 0.9); }
-    [role="tab"][aria-selected="false"]:hover { color: #FFFFFF; }
-
-    /* Vistas SPA con transición sobria */
-    .spa-view {
-      display: none;
-    }
-    .spa-view.is-active {
-      display: block;
-      animation: spaFadeIn 0.22s var(--ease) both;
-    }
-    @keyframes spaFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .btn-primary:active, .btn-secondary:active, .link-on-dark:active, .filter-pill:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { background-color: var(--accent-hover); }
+      .btn-secondary:hover { background-color: var(--accent-primary); color: #FFFFFF; }
+      .link-on-dark:hover { color: #FFFFFF; text-decoration-thickness: 2px; }
     }
 
-    /* Indicador activo en navegación */
-    .nav-tab {
-      position: relative;
-      transition: color 0.2s var(--ease);
+    /* Flecha de los enlaces: avanza un poco al apuntar */
+    .arrow { display: inline-block; margin-left: 4px; transition: transform 200ms var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover > .arrow, button:hover > .arrow { transform: translateX(3px); }
     }
+
+    /* ---------- Navegación ---------- */
+    .nav-tab { position: relative; transition: color 200ms var(--ease); }
     .nav-tab::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 6px;
-      height: 2px;
-      background-color: #991B1E;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.22s var(--ease);
+      content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px;
+      background-color: #991B1E; transform: scaleX(0); transform-origin: left;
+      transition: transform 220ms var(--ease-out);
     }
-    .nav-tab.is-active {
-      color: #991B1E;
-    }
-    .nav-tab.is-active::after {
-      transform: scaleX(1);
-    }
+    .nav-tab.is-active { color: #991B1E; }
+    .nav-tab.is-active::after { transform: scaleX(1); }
 
-    /* Filtro de servicios */
+    /* ---------- Filtro de servicios ---------- */
     .filter-pill {
       min-height: 44px;
-      border: 1px solid #E4E4E5;
-      border-radius: var(--radius-control);
-      background-color: #FFFFFF;
-      color: #4D4D4D;
-      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      border: 1px solid #D8D8DC; border-radius: var(--radius-control);
+      background-color: transparent; color: #4D4D4D;
+      transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease), transform 160ms var(--ease-out);
     }
-    .filter-pill:hover {
-      border-color: #181A1D;
-      color: #181A1D;
+    @media (hover: hover) and (pointer: fine) {
+      .filter-pill:hover { border-color: #181A1D; color: #181A1D; }
     }
-    .filter-pill.is-active {
-      background-color: #181A1D;
-      border-color: #181A1D;
-      color: #FFFFFF;
-    }
+    .filter-pill.is-active { background-color: #181A1D; border-color: #181A1D; color: #FFFFFF; }
 
-    .editorial-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
+    .editorial-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
     .editorial-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 8px;
-      width: 100%;
-      height: 1px;
-      background-color: currentColor;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.22s var(--ease);
+      content: ''; position: absolute; left: 0; bottom: 8px; width: 100%; height: 1px;
+      background-color: currentColor; transform: scaleX(0); transform-origin: right;
+      transition: transform 220ms var(--ease-out);
     }
-    .editorial-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
+    @media (hover: hover) and (pointer: fine) {
+      .editorial-link:hover::after { transform: scaleX(1); transform-origin: left; }
     }
 
     /* Áreas táctiles mínimas de 44 px */
-    a[href^="tel:"], a[href^="mailto:"] {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
+    a[href^="tel:"], a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
     details > summary { min-height: 44px; }
 
+    /* ---------- Formulario ---------- */
     .corp-input {
-      min-height: 44px;
-      background-color: #FFFFFF;
-      border: 1px solid #E4E4E5;
+      min-height: 44px; background-color: #FFFFFF; border: 1px solid #E4E4E5;
       border-radius: var(--radius-control);
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
     }
-    .corp-input:focus {
-      outline: none;
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 4px var(--focus-halo);
-    }
+    .corp-input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 4px var(--focus-halo); }
 
     /* Foco visible de teclado (rojo sobre fondo claro, claro sobre fondo oscuro) */
-    :focus-visible {
-      outline: 3px solid var(--accent-primary);
-      outline-offset: 3px;
-    }
-    #inicio :focus-visible, #experiencia :focus-visible, footer :focus-visible {
-      outline-color: var(--text-on-dark);
-    }
+    :focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 3px; }
+    #inicio > section:first-child :focus-visible, #experiencia :focus-visible, footer :focus-visible { outline-color: var(--text-on-dark); }
     .corp-input:focus-visible { outline: none; }
 
     @keyframes formHighlight {
@@ -360,30 +293,38 @@
       50%  { box-shadow: 0 0 0 4px rgba(153, 27, 30, 0.14); }
       100% { box-shadow: 0 0 0 0 rgba(153, 27, 30, 0); }
     }
-    .form-flash {
-      animation: formHighlight 0.26s var(--ease);
-    }
+    .form-flash { animation: formHighlight 260ms var(--ease-out); }
 
-    /* Acordeones sobrios para CVs y FAQ */
+    /* Acordeones (currículums y preguntas frecuentes) */
     details summary::-webkit-details-marker { display: none; }
+    .accordion-icon { transition: transform 200ms var(--ease-out), color 200ms var(--ease); }
     details[open] .accordion-icon { transform: rotate(45deg); color: #991B1E; }
+
+    /* ---------- Aparición suave al desplazarse ----------
+       Mejora progresiva: sin JavaScript todo se ve desde el inicio. Solo opacidad y 10 px de desplazamiento. */
+    .js [data-reveal] {
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+      transition-delay: var(--d, 0ms);
+    }
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
 
     /* Respeto a la preferencia "reducir movimiento" */
     @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal] { opacity: 1; transform: none; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
         scroll-behavior: auto !important;
       }
     }
+    @media print { .js [data-reveal] { opacity: 1 !important; transform: none !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crimson/15 selection:text-charcoalDark">
 
-  <!-- ===================================================================== -->
-  <!-- ENCABEZADO Y NAVEGACIÓN FIJA (SPA)                                    -->
-  <!-- ===================================================================== -->
   <header class="glass-header sticky top-0 z-50">
     <div class="max-w-[1180px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
 
@@ -482,16 +423,10 @@
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- CONTENEDOR PRINCIPAL SPA                                              -->
-  <!-- ===================================================================== -->
   <main id="spaMain" class="flex-1">
 
-    <!-- =================================================================== -->
-    <!-- VISTA 1: INICIO                                                     -->
-    <!-- =================================================================== -->
-    <div id="view-inicio" data-view="inicio" class="spa-view is-active">
-      <section id="inicio" class="hero-fallback-bg relative min-h-[74vh] bg-charcoalDark text-white flex flex-col justify-between overflow-hidden">
+    <div id="inicio">
+      <section class="hero-fallback-bg relative overflow-hidden text-white min-h-[min(86svh,800px)] flex items-end">
         <img
           src="https://res.cloudinary.com/dwfwfliz/image/upload/f_auto,q_auto/arton69853"
           alt="Torres Moraga Abogados Asociados — Estudio Jurídico Corporativo en Chile"
@@ -499,507 +434,195 @@
           class="absolute inset-0 z-0 w-full h-full object-cover object-center select-none pointer-events-none"
           onerror="this.style.display='none';"
         />
-
         <div class="hero-veil absolute inset-0 z-0" aria-hidden="true"></div>
 
-        <div class="relative z-10 max-w-[1180px] w-full mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-8 my-auto">
-          <div class="grid lg:grid-cols-12 gap-12 items-end">
-
-            <!-- Bloque Editorial Izquierdo -->
-            <div class="lg:col-span-8">
-              <div class="inline-flex items-center gap-3 mb-6">
-                <span class="w-8 h-px bg-white/60"></span>
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F5F7]">
-                  ESTUDIO JURÍDICO CORPORATIVO · CHILE
-                </p>
-              </div>
-
-              <div id="heroSlideContent" class="hero-slide-content">
-                <h1 id="heroTitle" class="h-display text-white mb-6 max-w-3xl">
-                  Defensa judicial, auditorías legales y asesoría corporativa e inmobiliaria.
-                </h1>
-
-                <p id="heroDescription" class="text-[17px] text-[#F5F5F7] leading-[1.55] max-w-2xl mb-8">
-                  Resguardamos el patrimonio y la continuidad operacional de empresas, constructoras e inversionistas mediante patrocinio judicial, cumplimiento preventivo y criterio técnico-regulatorio, con atención directa del equipo directivo.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <a
-                    id="heroPrimaryCta"
-                    href="#servicios"
-                    data-hero-target="servicios"
-                    onclick="handleHeroCtaClick(this, event)"
-                    class="btn-primary"
-                  >
-                    Servicios Jurídicos
-                  </a>
-                  <a
-                    id="heroSecondaryCta"
-                    href="#contacto"
-                    data-hero-target="contacto"
-                    onclick="handleHeroCtaClick(this, event)"
-                    class="link-on-dark"
-                  >
-                    Coordinar Reunión
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel Institucional Derecho (Sobrio, sin urgencia comercial) -->
-            <div class="hidden lg:block lg:col-span-4">
-              <div class="bg-[#1c1c1e]/80 backdrop-blur-xl rounded-xl p-8">
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F5F7] mb-4">
-                  Ámbitos Principales
-                </p>
-                <ul class="space-y-3 text-[15px] leading-[1.45] text-[#F5F5F7] mb-4">
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-white/70 shrink-0"></span>
-                    <span><strong class="text-white font-medium">Litigios y Reclamaciones:</strong> Defensa ante tribunales, arbitrajes y fiscalizaciones.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-white/70 shrink-0"></span>
-                    <span><strong class="text-white font-medium">Laboral y Auditorías:</strong> Relaciones sindicales, investigaciones internas y cumplimiento.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-white/70 shrink-0"></span>
-                    <span><strong class="text-white font-medium">Corporativo e Inmobiliario:</strong> Contratos, saneamiento societario y proyectos de obra.</span>
-                  </li>
-                </ul>
-                <button
-                  type="button"
-                  onclick="navigateTo('contacto')"
-                  class="link-on-dark cursor-pointer"
-                >
-                  Solicitar Evaluación Confidencial &rarr;
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Selector Sobrio de 3 Enfoques -->
-        <div class="relative z-10 max-w-[1180px] w-full mx-auto px-5 sm:px-8 pb-8 pt-4">
-          <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-7">
-            <button
-              type="button"
-              onclick="stepHeroSlide(-1)"
-              aria-label="Anterior"
-              class="w-11 h-11 border border-white/70 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0"
-            >
-              <span aria-hidden="true" class="text-sm leading-none">&larr;</span>
-            </button>
-
-            <div class="flex flex-wrap items-center gap-5 sm:gap-8" role="tablist" aria-label="Enfoques del estudio">
-              <button
-                type="button"
-                role="tab"
-                id="heroTab-0"
-                onclick="setHeroSlide(0)"
-                aria-selected="true"
-                class="text-left min-h-[44px] pt-2.5 border-t-2 border-crimson text-white text-[14px] font-semibold transition-colors cursor-pointer"
-              >
-                Asesoría Corporativa
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                id="heroTab-1"
-                onclick="setHeroSlide(1)"
-                aria-selected="false"
-                class="text-left min-h-[44px] pt-2.5 border-t-2 border-white/30 hover:border-white/70 text-white/65 hover:text-white text-[14px] font-semibold transition-colors cursor-pointer"
-              >
-                Defensa y Auditorías
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                id="heroTab-2"
-                onclick="setHeroSlide(2)"
-                aria-selected="false"
-                class="text-left min-h-[44px] pt-2.5 border-t-2 border-white/30 hover:border-white/70 text-white/65 hover:text-white text-[14px] font-semibold transition-colors cursor-pointer"
-              >
-                Proyectos Inmobiliarios
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onclick="stepHeroSlide(1)"
-              aria-label="Siguiente"
-              class="w-11 h-11 border border-white/70 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0"
-            >
-              <span aria-hidden="true" class="text-sm leading-none">&rarr;</span>
-            </button>
+        <div class="relative z-10 w-full max-w-[1180px] mx-auto px-5 sm:px-8 pt-24 pb-16 sm:pb-24">
+          <p class="eyebrow text-[#F5F5F7] mb-6">ESTUDIO JURÍDICO CORPORATIVO · CHILE</p>
+          <h1 class="h-display text-white mb-6 max-w-4xl">
+            Defensa judicial, auditorías legales y asesoría corporativa e inmobiliaria.
+          </h1>
+          <p class="text-[19px] sm:text-[21px] text-[#F5F5F7] leading-[1.5] max-w-2xl mb-10">
+            Resguardamos el patrimonio y la continuidad operacional de empresas, constructoras e inversionistas mediante patrocinio judicial, cumplimiento preventivo y criterio técnico-regulatorio, con atención directa del equipo directivo.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+            <a href="#servicios" onclick="navigateTo('servicios', event)" class="btn-primary">Servicios Jurídicos</a>
+            <a href="#contacto" onclick="navigateTo('contacto', event)" class="link-on-dark">Coordinar Reunión</a>
           </div>
         </div>
       </section>
 
-      <!-- Franja Concisa de Credenciales y Clientes -->
-      <section aria-label="Credenciales institucionales" class="bg-white border-b border-hairline">
+      <section aria-label="Enfoques y credenciales del estudio" class="bg-white py-16 sm:py-24">
         <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline border-b border-hairline">
-            <div class="py-5 sm:px-6 first:pl-0">
-              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson mb-1">Criterio Jurídico y Técnico</p>
-              <p class="text-[16px] font-medium text-charcoalDark">Derecho y Construcción Civil</p>
+          <div class="grid lg:grid-cols-3 gap-12 lg:gap-16">
+            <div data-reveal>
+              <p class="eyebrow mb-5">Ámbitos Principales</p>
+              <ul class="space-y-5 text-[17px] leading-[1.5] text-charcoal">
+                <li><span class="font-semibold text-charcoalDark">Litigios y Reclamaciones:</span> Defensa ante tribunales, arbitrajes y fiscalizaciones.</li>
+                <li><span class="font-semibold text-charcoalDark">Laboral y Auditorías:</span> Relaciones sindicales, investigaciones internas y cumplimiento.</li>
+                <li><span class="font-semibold text-charcoalDark">Corporativo e Inmobiliario:</span> Contratos, saneamiento societario y proyectos de obra.</li>
+              </ul>
+              <button type="button" onclick="navigateTo('contacto')" class="editorial-link mt-4 text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Solicitar Evaluación Confidencial <span class="arrow" aria-hidden="true">&rarr;</span></button>
             </div>
-            <div class="py-5 sm:px-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson mb-1">Sector Público y Gremios</p>
-              <p class="text-[16px] font-medium text-charcoalDark">Ex-Dirección (S) SERVIU y CChC</p>
+            <div data-reveal style="--d:60ms">
+              <p class="eyebrow mb-5">Defensa y Auditorías</p>
+              <p class="font-display text-[24px] leading-[1.3] text-charcoalDark mb-4">Defensa en juicio y prevención de contingencias laborales, contractuales y administrativas.</p>
+              <p class="text-[17px] leading-[1.55] text-charcoal mb-4">Representamos a empresas ante tribunales civiles, laborales, arbitrales y organismos públicos. Realizamos auditorías legales, revisiones contractuales, investigaciones internas y defensa frente a multas.</p>
+              <a href="#servicios" onclick="navigateTo('servicios', event)" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover">Ver Servicios <span class="arrow" aria-hidden="true">&rarr;</span></a>
             </div>
-            <div class="py-5 sm:px-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson mb-1">Cobertura Territorial</p>
-              <p class="text-[16px] font-medium text-charcoalDark">Antofagasta · Santiago · Temuco</p>
-            </div>
-            <div class="py-5 sm:px-6 last:pr-0">
-              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson mb-1">Atención Directa</p>
-              <p class="text-[16px] font-medium text-charcoalDark">Dirección Personal del Equipo Directivo</p>
+            <div data-reveal style="--d:120ms">
+              <p class="eyebrow mb-5">Proyectos Inmobiliarios</p>
+              <p class="font-display text-[24px] leading-[1.3] text-charcoalDark mb-4">Respaldo jurídico y técnico para proyectos inmobiliarios y de construcción.</p>
+              <p class="text-[17px] leading-[1.55] text-charcoal mb-4">Acompañamos desarrollos inmobiliarios y contratos de obra desde los estudios de título hasta la regularización ante DOM, SERVIU, SII, Conservador de Bienes Raíces y copropiedad bajo la Ley N° 21.442.</p>
+              <a href="#experiencia" onclick="navigateTo('experiencia', event)" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover">Ver Experiencia <span class="arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
 
-          <div class="py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal shrink-0">
-              Clientes de referencia:
-            </p>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-charcoalDark/85">
-              <span>ABB Suiza</span>
-              <span class="text-hairline" aria-hidden="true">|</span>
-              <span>Thiess Chile SpA</span>
-              <span class="text-hairline" aria-hidden="true">|</span>
-              <span>Sierra Gorda SCM</span>
-              <span class="text-hairline" aria-hidden="true">|</span>
-              <span>Constructora Guzmán y Larraín</span>
-              <span class="text-hairline" aria-hidden="true">|</span>
-              <span>Constructora Almagro</span>
-              <span class="text-hairline" aria-hidden="true">|</span>
-              <span>Inmobiliaria Pocuro</span>
-            </div>
+          <div data-reveal class="mt-16 pt-12 border-t border-[#D8D8DC] grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+            <div><p class="eyebrow mb-2">Criterio Jurídico y Técnico</p><p class="text-[17px] font-medium text-charcoalDark leading-[1.4]">Derecho y Construcción Civil</p></div>
+            <div><p class="eyebrow mb-2">Sector Público y Gremios</p><p class="text-[17px] font-medium text-charcoalDark leading-[1.4]">Ex-Dirección (S) SERVIU y CChC</p></div>
+            <div><p class="eyebrow mb-2">Cobertura Territorial</p><p class="text-[17px] font-medium text-charcoalDark leading-[1.4]">Antofagasta · Santiago · Temuco</p></div>
+            <div><p class="eyebrow mb-2">Atención Directa</p><p class="text-[17px] font-medium text-charcoalDark leading-[1.4]">Dirección Personal del Equipo Directivo</p></div>
+          </div>
+
+          <div data-reveal class="mt-12 flex flex-col md:flex-row md:items-baseline gap-x-8 gap-y-3">
+            <p class="eyebrow shrink-0">Clientes de referencia:</p>
+            <ul class="flex flex-wrap gap-x-8 gap-y-2 text-[16px] text-charcoalDark">
+              <li>ABB Suiza</li><li>Thiess Chile SpA</li><li>Sierra Gorda SCM</li><li>Constructora Guzmán y Larraín</li><li>Constructora Almagro</li><li>Inmobiliaria Pocuro</li>
+            </ul>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- VISTA 2: SERVICIOS JURÍDICOS (CON FILTRO INTERACTIVO + CONCISIÓN)   -->
-    <!-- =================================================================== -->
-    <div id="view-servicios" data-view="servicios" class="spa-view">
-      <section id="servicios" class="bg-stoneLight py-16 sm:py-24">
-        <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-
-          <!-- Cabecera y Filtro por Categoría -->
-          <div class="grid lg:grid-cols-12 gap-8 items-end mb-10 pb-8 border-b border-hairline">
-            <div class="lg:col-span-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-crimson mb-3">
-                Servicios Jurídicos
-              </p>
-              <h2 class="h-section text-charcoalDark">
-                Asesoría corporativa, defensa judicial y proyectos.
-              </h2>
+    <section id="servicios" class="bg-stoneLight py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-20">
+          <div class="lg:col-span-4">
+            <div class="lg:sticky lg:top-24" data-reveal>
+              <p class="eyebrow mb-4">Servicios Jurídicos</p>
+              <h2 class="h-section text-charcoalDark">Asesoría corporativa, defensa judicial y proyectos.</h2>
+              <p class="mt-6 text-[17px] leading-[1.55] text-charcoal">Cobertura jurídica orientada al resguardo patrimonial, cumplimiento normativo y conducción de controversias y desarrollos inmobiliarios.</p>
+              <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar servicios por área">
+            <button type="button" data-filter="all" onclick="filterServices('all')" class="filter-pill is-active px-4 py-2 text-[14px] font-medium cursor-pointer">Todas las materias</button>
+            <button type="button" data-filter="litigios" onclick="filterServices('litigios')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">Litigios y Reclamaciones</button>
+            <button type="button" data-filter="laboral" onclick="filterServices('laboral')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">Laboral y Sindical</button>
+            <button type="button" data-filter="corporativo" onclick="filterServices('corporativo')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">Corporativo y Contratos</button>
+            <button type="button" data-filter="inmobiliario" onclick="filterServices('inmobiliario')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">Inmobiliario y Público</button>
             </div>
-            <div class="lg:col-span-6">
-              <p class="text-[17px] text-charcoal max-w-lg leading-[1.55]">
-                Cobertura jurídica orientada al resguardo patrimonial, cumplimiento normativo y conducción de controversias y desarrollos inmobiliarios.
-              </p>
             </div>
           </div>
+          <div id="servicesGrid" class="lg:col-span-8 border-t border-[#D8D8DC]">
 
-          <!-- Filtros Sobrios -->
-          <div class="flex flex-wrap items-center gap-2.5 mb-8" role="group" aria-label="Filtrar servicios por área">
-            <button type="button" data-filter="all" onclick="filterServices('all')" class="filter-pill is-active px-4 py-2 text-[14px] font-medium cursor-pointer">
-              Todas las materias
-            </button>
-            <button type="button" data-filter="litigios" onclick="filterServices('litigios')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">
-              Litigios y Reclamaciones
-            </button>
-            <button type="button" data-filter="laboral" onclick="filterServices('laboral')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">
-              Laboral y Sindical
-            </button>
-            <button type="button" data-filter="corporativo" onclick="filterServices('corporativo')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">
-              Corporativo y Contratos
-            </button>
-            <button type="button" data-filter="inmobiliario" onclick="filterServices('inmobiliario')" class="filter-pill px-4 py-2 text-[14px] font-medium cursor-pointer">
-              Inmobiliario y Público
-            </button>
-          </div>
+          <article data-category="litigios" data-reveal class="service-card border-b border-[#D8D8DC] py-10">
+            <h3 class="h-sub text-charcoalDark mb-3">Defensa Judicial, Arbitrajes y Reclamaciones</h3>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-[60ch] mb-5">Patrocinio ante tribunales civiles, comerciales, laborales, arbitrales (Juez Árbitro ICA) y Cortes Superiores, junto con defensa frente a sanciones administrativas.</p>
+            <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.5] text-charcoalDark/85 marker:text-[#8E8E93] mb-5"><li>Demandas civiles, incumplimientos contractuales y litigios de obra</li><li>Impugnación de multas y reclamaciones ante organismos fiscalizadores</li><li>Estrategia procesal y representación en primera y segunda instancia</li></ul>
+            <button type="button" onclick="selectAreaAndContact('Defensa Judicial, Arbitrajes y Reclamaciones', 'Solicitud de evaluación en materia judicial o de reclamaciones: ', 'urgente')" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Solicitar evaluación <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          </article>
 
-          <!-- Grilla Arquitectónica Simétrica (6 Bloques Consolidados en HTML Estático) -->
-          <div id="servicesGrid" class="grid md:grid-cols-2 gap-6">
+          <article data-category="laboral" data-reveal class="service-card border-b border-[#D8D8DC] py-10">
+            <h3 class="h-sub text-charcoalDark mb-3">Derecho Laboral, Relaciones Sindicales e Investigaciones Internas</h3>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-[60ch] mb-5">Asesoría laboral individual y colectiva orientada a prevenir contingencias, ordenar la gestión de personas y respaldar a la empresa ante fiscalizaciones y denuncias.</p>
+            <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.5] text-charcoalDark/85 marker:text-[#8E8E93] mb-5"><li>Contratos de trabajo, desvinculaciones, reglamento interno y fiscalizaciones ante la DT</li><li>Relaciones sindicales, negociación colectiva y defensa en tutelas laborales</li><li>Investigaciones internas ante denuncias laborales (incluida Ley Karin) y medidas disciplinarias</li></ul>
+            <button type="button" onclick="selectAreaAndContact('Derecho Laboral, Sindical e Investigaciones Internas', 'Solicitud de asesoría en materia laboral, sindical o de investigaciones internas: ', 'preventivo')" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Solicitar evaluación <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          </article>
 
-            <!-- 1. Defensa Judicial, Arbitrajes y Reclamaciones -->
-            <article data-category="litigios" class="service-card rounded-xl p-8 flex flex-col justify-between bg-white">
-              <div>
-                <h3 class="h-sub text-charcoalDark mb-3">
-                  Defensa Judicial, Arbitrajes y Reclamaciones
-                </h3>
-                <p class="text-[17px] text-charcoal leading-[1.55] mb-5">
-                  Patrocinio ante tribunales civiles, comerciales, laborales, arbitrales (Juez Árbitro ICA) y Cortes Superiores, junto con defensa frente a sanciones administrativas.
-                </p>
-                <ul class="text-[15px] text-charcoalDark/85 leading-[1.45] space-y-2 border-t border-hairline pt-4">
-                  <li>• Demandas civiles, incumplimientos contractuales y litigios de obra</li>
-                  <li>• Impugnación de multas y reclamaciones ante organismos fiscalizadores</li>
-                  <li>• Estrategia procesal y representación en primera y segunda instancia</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-2 border-t border-hairline">
-                <button
-                  type="button"
-                  onclick="selectAreaAndContact('Defensa Judicial, Arbitrajes y Reclamaciones', 'Solicitud de evaluación en materia judicial o de reclamaciones: ', 'urgente')"
-                  class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer"
-                >
-                  Solicitar evaluación &rarr;
-                </button>
-              </div>
-            </article>
+          <article data-category="corporativo" data-reveal class="service-card border-b border-[#D8D8DC] py-10">
+            <h3 class="h-sub text-charcoalDark mb-3">Derecho Corporativo, Contratos y Saneamiento Societario</h3>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-[60ch] mb-5">Estructuración contractual y societaria para operar y crecer con certeza jurídica, evitando contingencias con socios, entidades bancarias y el Servicio de Impuestos Internos.</p>
+            <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.5] text-charcoalDark/85 marker:text-[#8E8E93] mb-5"><li>Redacción, revisión y auditoría de contratos comerciales, civiles y de suministro</li><li>Constitución, modificación y saneamiento de sociedades con defectos estatutarios</li><li>Auditorías legales preventivas, pactos de socios, escrituras públicas y reorganización patrimonial</li></ul>
+            <button type="button" onclick="selectAreaAndContact('Derecho Corporativo, Contratos y Sociedades', 'Solicitud de revisión contractual, auditoría o regularización societaria: ', 'preventivo')" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Solicitar evaluación <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          </article>
 
-            <!-- 2. Derecho Laboral, Relaciones Sindicales e Investigaciones Internas -->
-            <article data-category="laboral" class="service-card rounded-xl p-8 flex flex-col justify-between bg-white">
-              <div>
-                <h3 class="h-sub text-charcoalDark mb-3">
-                  Derecho Laboral, Relaciones Sindicales e Investigaciones Internas
-                </h3>
-                <p class="text-[17px] text-charcoal leading-[1.55] mb-5">
-                  Asesoría laboral individual y colectiva orientada a prevenir contingencias, ordenar la gestión de personas y respaldar a la empresa ante fiscalizaciones y denuncias.
-                </p>
-                <ul class="text-[15px] text-charcoalDark/85 leading-[1.45] space-y-2 border-t border-hairline pt-4">
-                  <li>• Contratos de trabajo, desvinculaciones, reglamento interno y fiscalizaciones ante la DT</li>
-                  <li>• Relaciones sindicales, negociación colectiva y defensa en tutelas laborales</li>
-                  <li>• Investigaciones internas ante denuncias laborales (incluida Ley Karin) y medidas disciplinarias</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-2 border-t border-hairline">
-                <button
-                  type="button"
-                  onclick="selectAreaAndContact('Derecho Laboral, Sindical e Investigaciones Internas', 'Solicitud de asesoría en materia laboral, sindical o de investigaciones internas: ', 'preventivo')"
-                  class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer"
-                >
-                  Solicitar evaluación &rarr;
-                </button>
-              </div>
-            </article>
+          <article data-category="inmobiliario" data-reveal class="service-card border-b border-[#D8D8DC] py-10">
+            <h3 class="h-sub text-charcoalDark mb-3">Derecho Inmobiliario, Construcción y Copropiedad</h3>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-[60ch] mb-5">Asesoría jurídica y técnica para desarrolladores, constructoras e inversionistas desde la evaluación previa hasta la recepción, inscripción y comercialización.</p>
+            <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.5] text-charcoalDark/85 marker:text-[#8E8E93] mb-5"><li>Estudios de título, factibilidad normativa y regularizaciones ante DOM, SII y CBR</li><li>Contratos de construcción, administración de obra, multas y boletas de garantía</li><li>Estructuración y reglamentos de copropiedad bajo la Ley N° 21.442</li></ul>
+            <button type="button" onclick="selectAreaAndContact('Derecho Inmobiliario, Construcción y Copropiedad', 'Consulta en materia inmobiliaria, construcción o copropiedad: ', 'preventivo')" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Consultar materia <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          </article>
 
-            <!-- 3. Derecho Corporativo, Contratos y Saneamiento Societario -->
-            <article data-category="corporativo" class="service-card rounded-xl p-8 flex flex-col justify-between bg-white">
-              <div>
-                <h3 class="h-sub text-charcoalDark mb-3">
-                  Derecho Corporativo, Contratos y Saneamiento Societario
-                </h3>
-                <p class="text-[17px] text-charcoal leading-[1.55] mb-5">
-                  Estructuración contractual y societaria para operar y crecer con certeza jurídica, evitando contingencias con socios, entidades bancarias y el Servicio de Impuestos Internos.
-                </p>
-                <ul class="text-[15px] text-charcoalDark/85 leading-[1.45] space-y-2 border-t border-hairline pt-4">
-                  <li>• Redacción, revisión y auditoría de contratos comerciales, civiles y de suministro</li>
-                  <li>• Constitución, modificación y saneamiento de sociedades con defectos estatutarios</li>
-                  <li>• Auditorías legales preventivas, pactos de socios, escrituras públicas y reorganización patrimonial</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-2 border-t border-hairline">
-                <button
-                  type="button"
-                  onclick="selectAreaAndContact('Derecho Corporativo, Contratos y Sociedades', 'Solicitud de revisión contractual, auditoría o regularización societaria: ', 'preventivo')"
-                  class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer"
-                >
-                  Solicitar evaluación &rarr;
-                </button>
-              </div>
-            </article>
+          <article data-category="inmobiliario litigios" data-reveal class="service-card border-b border-[#D8D8DC] py-10">
+            <h3 class="h-sub text-charcoalDark mb-3">Derecho Administrativo, Urbanístico y Sector Público</h3>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-[60ch] mb-5">Representación y gestión normativa ante municipalidades, SERVIU, SII y organismos sectoriales, con experiencia directiva en la administración pública.</p>
+            <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.5] text-charcoalDark/85 marker:text-[#8E8E93] mb-5"><li>Licitaciones, compras públicas, recursos administrativos y defensa contenciosa</li><li>Derecho urbanístico, procesos expropiatorios y saneamientos ante SERVIU</li><li>Programas habitacionales MINVU (D.S. N° 49) y Entidades Patrocinantes</li></ul>
+            <button type="button" onclick="selectAreaAndContact('Derecho Administrativo y Sector Público', 'Consulta en derecho administrativo, urbanístico o compras públicas: ')" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Consultar materia <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          </article>
 
-            <!-- 4. Derecho Inmobiliario, Construcción y Copropiedad -->
-            <article data-category="inmobiliario" class="service-card rounded-xl p-8 flex flex-col justify-between bg-white">
-              <div>
-                <h3 class="h-sub text-charcoalDark mb-3">
-                  Derecho Inmobiliario, Construcción y Copropiedad
-                </h3>
-                <p class="text-[17px] text-charcoal leading-[1.55] mb-5">
-                  Asesoría jurídica y técnica para desarrolladores, constructoras e inversionistas desde la evaluación previa hasta la recepción, inscripción y comercialización.
-                </p>
-                <ul class="text-[15px] text-charcoalDark/85 leading-[1.45] space-y-2 border-t border-hairline pt-4">
-                  <li>• Estudios de título, factibilidad normativa y regularizaciones ante DOM, SII y CBR</li>
-                  <li>• Contratos de construcción, administración de obra, multas y boletas de garantía</li>
-                  <li>• Estructuración y reglamentos de copropiedad bajo la Ley N° 21.442</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-2 border-t border-hairline">
-                <button
-                  type="button"
-                  onclick="selectAreaAndContact('Derecho Inmobiliario, Construcción y Copropiedad', 'Consulta en materia inmobiliaria, construcción o copropiedad: ', 'preventivo')"
-                  class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer"
-                >
-                  Consultar materia &rarr;
-                </button>
-              </div>
-            </article>
-
-            <!-- 5. Derecho Administrativo, Urbanístico y Sector Público -->
-            <article data-category="inmobiliario litigios" class="service-card rounded-xl p-8 flex flex-col justify-between bg-white">
-              <div>
-                <h3 class="h-sub text-charcoalDark mb-3">
-                  Derecho Administrativo, Urbanístico y Sector Público
-                </h3>
-                <p class="text-[17px] text-charcoal leading-[1.55] mb-5">
-                  Representación y gestión normativa ante municipalidades, SERVIU, SII y organismos sectoriales, con experiencia directiva en la administración pública.
-                </p>
-                <ul class="text-[15px] text-charcoalDark/85 leading-[1.45] space-y-2 border-t border-hairline pt-4">
-                  <li>• Licitaciones, compras públicas, recursos administrativos y defensa contenciosa</li>
-                  <li>• Derecho urbanístico, procesos expropiatorios y saneamientos ante SERVIU</li>
-                  <li>• Programas habitacionales MINVU (D.S. N° 49) y Entidades Patrocinantes</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-2 border-t border-hairline">
-                <button
-                  type="button"
-                  onclick="selectAreaAndContact('Derecho Administrativo y Sector Público', 'Consulta en derecho administrativo, urbanístico o compras públicas: ')"
-                  class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer"
-                >
-                  Consultar materia &rarr;
-                </button>
-              </div>
-            </article>
-
-            <!-- 6. Minería, Energía y Migración Corporativa -->
-            <article data-category="corporativo" class="service-card rounded-xl p-8 flex flex-col justify-between bg-white">
-              <div>
-                <h3 class="h-sub text-charcoalDark mb-3">
-                  Minería, Energía y Migración Corporativa
-                </h3>
-                <p class="text-[17px] text-charcoal leading-[1.55] mb-5">
-                  Asesoría sectorial a compañías mineras, proveedoras industriales y multinacionales que operan en la Macrozona Norte y el resto del país.
-                </p>
-                <ul class="text-[15px] text-charcoalDark/85 leading-[1.45] space-y-2 border-t border-hairline pt-4">
-                  <li>• Contratos de suministro, servidumbres, aguas y regulación ambiental</li>
-                  <li>• Permisos de trabajo y residencias para gerentes y personal especializado extranjero</li>
-                  <li>• Cumplimiento laboral-migratorio para operaciones industriales y mineras</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-2 border-t border-hairline">
-                <button
-                  type="button"
-                  onclick="selectAreaAndContact('Minería, Energía y Migración Corporativa', 'Consulta en minería, energía o migración corporativa: ')"
-                  class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer"
-                >
-                  Consultar materia &rarr;
-                </button>
-              </div>
-            </article>
-
+          <article data-category="corporativo" data-reveal class="service-card border-b border-[#D8D8DC] py-10">
+            <h3 class="h-sub text-charcoalDark mb-3">Minería, Energía y Migración Corporativa</h3>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-[60ch] mb-5">Asesoría sectorial a compañías mineras, proveedoras industriales y multinacionales que operan en la Macrozona Norte y el resto del país.</p>
+            <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.5] text-charcoalDark/85 marker:text-[#8E8E93] mb-5"><li>Contratos de suministro, servidumbres, aguas y regulación ambiental</li><li>Permisos de trabajo y residencias para gerentes y personal especializado extranjero</li><li>Cumplimiento laboral-migratorio para operaciones industriales y mineras</li></ul>
+            <button type="button" onclick="selectAreaAndContact('Minería, Energía y Migración Corporativa', 'Consulta en minería, energía o migración corporativa: ')" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover cursor-pointer">Consultar materia <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          </article>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- =================================================================== -->
-    <!-- VISTA 3: EL ESTUDIO (CONCISA Y FORMAL)                              -->
-    <!-- =================================================================== -->
-    <div id="view-estudio" data-view="estudio" class="spa-view">
-      <section id="estudio" class="bg-stoneLight py-16 sm:py-24">
-        <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-
-          <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div class="lg:col-span-4 lg:sticky lg:top-24">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-crimson mb-4">
-                El Estudio
-              </p>
-              <h2 class="h-section text-charcoalDark">
-                Rigor jurídico al servicio de la empresa y sus proyectos.
-              </h2>
-              <div class="w-12 h-[2px] bg-crimson mt-7"></div>
-            </div>
-
-            <div class="lg:col-span-8">
-              <div class="space-y-5 text-[17px] text-charcoal leading-[1.6] max-w-[65ch]">
-                <p class="text-charcoalDark text-xl leading-[1.5]">
-                  Torres Moraga Abogados Asociados presta asesoría jurídica corporativa, defensa judicial y consultoría regulatoria, combinando litigación especializada, experiencia directiva en el sector público y criterio técnico en construcción.
-                </p>
-                <p>
-                  Desde nuestra casa matriz en Antofagasta proyectamos cobertura en toda la Macrozona Norte y coordinación corporativa, notarial y judicial directa en Santiago y Temuco.
-                </p>
-              </div>
-
-              <div class="mt-10 grid sm:grid-cols-2 gap-4">
-                <div class="p-8 bg-white rounded-xl">
-                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson mb-2.5">
-                    Criterio Estratégico
-                  </p>
-                  <p class="text-[17px] text-charcoal leading-[1.55]">
-                    Alineamos cada recomendación jurídica con los objetivos patrimoniales y operacionales del cliente, priorizando la prevención de litigios y la viabilidad regulatoria.
-                  </p>
-                </div>
-
-                <div class="p-8 bg-white rounded-xl">
-                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson mb-2.5">
-                    Estándar de Atención
-                  </p>
-                  <p class="text-[17px] text-charcoal leading-[1.55]">
-                    Dirección personal del equipo directivo, honorarios definidos previamente con transparencia, reportabilidad ejecutiva y estricta reserva profesional.
-                  </p>
-                </div>
-              </div>
-
-              <div class="mt-10 border-t border-b border-hairline py-8">
-                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-charcoalDark mb-6">
-                  Metodología de Trabajo
-                </p>
-                <div class="grid md:grid-cols-3 gap-6 md:gap-0 md:divide-x divide-hairline">
-                  <div class="md:pr-6">
-                    <p class="text-[17px] font-semibold text-charcoalDark mb-1.5">Análisis de Antecedentes</p>
-                    <p class="text-[17px] text-charcoal leading-[1.55]">Evaluación de riesgos, plazos legales y exposición patrimonial antes de actuar.</p>
-                  </div>
-                  <div class="md:px-6">
-                    <p class="text-[17px] font-semibold text-charcoalDark mb-1.5">Estrategia y Propuesta</p>
-                    <p class="text-[17px] text-charcoal leading-[1.55]">Definición procesal, contractual o regulatoria con alcance y honorarios claros.</p>
-                  </div>
-                  <div class="md:pl-6">
-                    <p class="text-[17px] font-semibold text-charcoalDark mb-1.5">Ejecución y Reporte</p>
-                    <p class="text-[17px] text-charcoal leading-[1.55]">Patrocinio directo ante tribunales y organismos públicos con informes periódicos.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <a href="#equipo" onclick="navigateTo('equipo', event)" class="btn-primary">
-                  Equipo Profesional &rarr;
-                </a>
-                <a href="#contacto" onclick="navigateTo('contacto', event)" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover">
-                  Coordinar una reunión &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
+    <section id="estudio" class="bg-white py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div data-reveal>
+          <p class="eyebrow mb-4">El Estudio</p>
+          <h2 class="h-section text-charcoalDark max-w-3xl">Rigor jurídico al servicio de la empresa y sus proyectos.</h2>
         </div>
-      </section>
-    </div>
 
-    <!-- =================================================================== -->
-    <!-- VISTA 4: EQUIPO PROFESIONAL (RESUMEN EJECUTIVO + CV DESPLEGABLE)    -->
-    <!-- =================================================================== -->
-    <div id="view-equipo" data-view="equipo" class="spa-view">
-      <section id="equipo" class="bg-white py-16 sm:py-24">
-        <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div class="mt-14 grid lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+          <p data-reveal class="lg:col-span-7 font-display text-[22px] sm:text-[26px] leading-[1.4] text-charcoalDark">
+            Torres Moraga Abogados Asociados presta asesoría jurídica corporativa, defensa judicial y consultoría regulatoria, combinando litigación especializada, experiencia directiva en el sector público y criterio técnico en construcción.
+          </p>
+          <p data-reveal style="--d:60ms" class="lg:col-span-5 text-[17px] leading-[1.6] text-charcoal lg:pt-2">
+            Desde nuestra casa matriz en Antofagasta proyectamos cobertura en toda la Macrozona Norte y coordinación corporativa, notarial y judicial directa en Santiago y Temuco.
+          </p>
+        </div>
 
-          <div class="grid lg:grid-cols-12 gap-8 items-end mb-12 pb-8 border-b border-hairline">
-            <div class="lg:col-span-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-crimson mb-3">
-                Equipo Profesional
-              </p>
-              <h2 class="h-section text-charcoalDark">
-                Dirección senior en cada asunto.
-              </h2>
+        <div data-reveal class="mt-16 grid sm:grid-cols-2 gap-x-16 gap-y-10 border-t border-[#D8D8DC] pt-10">
+          <div>
+            <p class="text-[17px] font-semibold text-charcoalDark mb-2">Criterio Estratégico</p>
+            <p class="text-[17px] leading-[1.55] text-charcoal">Alineamos cada recomendación jurídica con los objetivos patrimoniales y operacionales del cliente, priorizando la prevención de litigios y la viabilidad regulatoria.</p>
+          </div>
+          <div>
+            <p class="text-[17px] font-semibold text-charcoalDark mb-2">Estándar de Atención</p>
+            <p class="text-[17px] leading-[1.55] text-charcoal">Dirección personal del equipo directivo, honorarios definidos previamente con transparencia, reportabilidad ejecutiva y estricta reserva profesional.</p>
+          </div>
+        </div>
+
+        <div class="mt-16 border-t border-[#D8D8DC] pt-10">
+          <p data-reveal class="eyebrow mb-8">Metodología de Trabajo</p>
+          <div class="grid md:grid-cols-3 gap-10 md:gap-12">
+            <div data-reveal>
+              <p class="text-[17px] font-semibold text-charcoalDark mb-2">Análisis de Antecedentes</p>
+              <p class="text-[17px] leading-[1.55] text-charcoal">Evaluación de riesgos, plazos legales y exposición patrimonial antes de actuar.</p>
             </div>
-            <div class="lg:col-span-7">
-              <p class="text-[17px] text-charcoal max-w-lg leading-[1.55]">
-                Equipo directivo y asociados con trayectoria en litigación, dirección jurídica en el sector público, liderazgo gremial y práctica corporativa.
-              </p>
+            <div data-reveal style="--d:60ms">
+              <p class="text-[17px] font-semibold text-charcoalDark mb-2">Estrategia y Propuesta</p>
+              <p class="text-[17px] leading-[1.55] text-charcoal">Definición procesal, contractual o regulatoria con alcance y honorarios claros.</p>
+            </div>
+            <div data-reveal style="--d:120ms">
+              <p class="text-[17px] font-semibold text-charcoalDark mb-2">Ejecución y Reporte</p>
+              <p class="text-[17px] leading-[1.55] text-charcoal">Patrocinio directo ante tribunales y organismos públicos con informes periódicos.</p>
             </div>
           </div>
+        </div>
 
-          <div class="max-w-5xl mx-auto divide-y divide-[#E4E4E5] border-t border-b border-[#E4E4E5]">
+        <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-2">
+          <a href="#equipo" onclick="navigateTo('equipo', event)" class="btn-primary">Equipo Profesional &rarr;</a>
+          <a href="#contacto" onclick="navigateTo('contacto', event)" class="editorial-link text-[15px] font-semibold text-crimson hover:text-crimsonHover">Coordinar una reunión <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
 
-            <!-- 1. Marcela Torres Moraga -->
-            <article class="flex flex-col sm:flex-row items-start gap-6 md:gap-10 py-8 md:py-10">
-              <div class="relative w-44 h-[220px] sm:w-48 sm:h-60 md:w-52 md:h-[260px] shrink-0 aspect-[4/5] rounded-xl bg-[#ECECEF] overflow-hidden">
+    <section id="equipo" class="bg-stoneLight py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div data-reveal class="grid lg:grid-cols-12 gap-8 lg:gap-20 items-end mb-6">
+          <div class="lg:col-span-6">
+            <p class="eyebrow mb-4">Equipo Profesional</p>
+            <h2 class="h-section text-charcoalDark">Dirección senior en cada asunto.</h2>
+          </div>
+          <p class="lg:col-span-6 text-[17px] leading-[1.55] text-charcoal max-w-lg">Equipo directivo y asociados con trayectoria en litigación, dirección jurídica en el sector público, liderazgo gremial y práctica corporativa.</p>
+        </div>
+        <div class="max-w-5xl mx-auto mt-8 divide-y divide-[#D8D8DC] border-t border-[#D8D8DC]">
+<article data-reveal class="flex flex-col sm:flex-row items-start gap-8 md:gap-12 py-12">
+              <div class="relative w-48 h-60 md:w-60 md:h-[300px] shrink-0 aspect-[4/5] rounded-2xl bg-[#E8E8ED] overflow-hidden">
                 <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                   <div class="w-full h-full border border-charcoalDark/15 flex flex-col items-center justify-center p-3">
                     <span class="text-xl text-charcoalDark tracking-[0.16em]">MTM</span>
@@ -1065,10 +688,8 @@
                 </div>
               </div>
             </article>
-
-            <!-- 2. Rocío Maza (sin apellido materno) -->
-            <article class="flex flex-col sm:flex-row items-start gap-6 md:gap-10 py-8 md:py-10">
-              <div class="relative w-44 h-[220px] sm:w-48 sm:h-60 md:w-52 md:h-[260px] shrink-0 aspect-[4/5] rounded-xl bg-[#ECECEF] overflow-hidden">
+<article data-reveal class="flex flex-col sm:flex-row items-start gap-8 md:gap-12 py-12">
+              <div class="relative w-48 h-60 md:w-60 md:h-[300px] shrink-0 aspect-[4/5] rounded-2xl bg-[#E8E8ED] overflow-hidden">
                 <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                   <div class="w-full h-full border border-charcoalDark/15 flex flex-col items-center justify-center p-3">
                     <span class="text-xl text-charcoalDark tracking-[0.16em]">RM</span>
@@ -1115,10 +736,8 @@
                 </div>
               </div>
             </article>
-
-            <!-- 3. Paulina Vallejo Rojas (Actualizado estrictamente con CV 2026) -->
-            <article class="flex flex-col sm:flex-row items-start gap-6 md:gap-10 py-8 md:py-10">
-              <div class="relative w-44 h-[220px] sm:w-48 sm:h-60 md:w-52 md:h-[260px] shrink-0 aspect-[4/5] rounded-xl bg-[#ECECEF] overflow-hidden">
+<article data-reveal class="flex flex-col sm:flex-row items-start gap-8 md:gap-12 py-12">
+              <div class="relative w-48 h-60 md:w-60 md:h-[300px] shrink-0 aspect-[4/5] rounded-2xl bg-[#E8E8ED] overflow-hidden">
                 <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                   <div class="w-full h-full border border-charcoalDark/15 flex flex-col items-center justify-center p-3">
                     <span class="text-xl text-charcoalDark tracking-[0.16em]">PVR</span>
@@ -1193,10 +812,8 @@
                 </div>
               </div>
             </article>
-
-            <!-- 4. Fernando Martínez Galleguillos -->
-            <article class="flex flex-col sm:flex-row items-start gap-6 md:gap-10 py-8 md:py-10">
-              <div class="relative w-44 h-[220px] sm:w-48 sm:h-60 md:w-52 md:h-[260px] shrink-0 aspect-[4/5] rounded-xl bg-[#ECECEF] overflow-hidden">
+<article data-reveal class="flex flex-col sm:flex-row items-start gap-8 md:gap-12 py-12">
+              <div class="relative w-48 h-60 md:w-60 md:h-[300px] shrink-0 aspect-[4/5] rounded-2xl bg-[#E8E8ED] overflow-hidden">
                 <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                   <div class="w-full h-full border border-charcoalDark/15 flex flex-col items-center justify-center p-3">
                     <span class="text-xl text-charcoalDark tracking-[0.16em]">FMG</span>
@@ -1243,220 +860,108 @@
                 </div>
               </div>
             </article>
+        </div>
+      </div>
+    </section>
 
+    <section id="experiencia" class="bg-charcoalDark text-white py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div data-reveal class="grid lg:grid-cols-12 gap-8 items-end mb-14">
+          <div class="lg:col-span-8">
+            <p class="eyebrow-dark mb-4">Experiencia</p>
+            <h2 class="h-section text-white">Trayectoria en litigios, auditorías y gestión de proyectos.</h2>
+          </div>
+          <div class="lg:col-span-4 lg:text-right">
+            <a href="#contacto" onclick="navigateTo('contacto', event)" class="editorial-link text-[15px] font-semibold text-[#F5F5F7] underline underline-offset-4 hover:text-white">Solicitar referencias en reunión <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
-      </section>
-    </div>
+        <div class="border-t border-white/15">
 
-    <!-- =================================================================== -->
-    <!-- VISTA 5: EXPERIENCIA                                                -->
-    <!-- =================================================================== -->
-    <div id="view-experiencia" data-view="experiencia" class="spa-view">
-      <section id="experiencia" class="bg-charcoalDark text-white py-16 sm:py-24">
-        <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-
-          <div class="grid lg:grid-cols-12 gap-8 items-end mb-12">
-            <div class="lg:col-span-7">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F5F7] mb-3">
-                Experiencia
-              </p>
-              <h2 class="h-section text-white">
-                Trayectoria en litigios, auditorías y gestión de proyectos.
-              </h2>
-            </div>
-            <div class="lg:col-span-5 lg:text-right">
-              <a href="#contacto" onclick="navigateTo('contacto', event)" class="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#F5F5F7] underline underline-offset-4 hover:text-white transition-colors">
-                <span>Solicitar referencias en reunión</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
+        <article data-reveal class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-10 border-b border-white/15">
+          <p class="eyebrow-dark md:col-span-3">Litigios y Reclamaciones</p>
+          <div class="md:col-span-9">
+            <h3 class="h-sub text-white mb-4">Defensa Judicial y Arbitrajes Corporativos</h3>
+            <p class="text-[17px] leading-[1.55] text-white/80 max-w-[62ch]"> Patrocinio ante tribunales civiles, laborales, arbitrales (Juez Árbitro ICA) y Cortes Superiores en controversias contractuales, laborales, expropiatorias y reclamaciones contra multas administrativas. </p>
+            <p class="mt-6 text-[13px] uppercase tracking-[0.1em] text-white/65">Tribunales Civiles · Laborales · Arbitraje ICA · Cortes</p>
           </div>
+        </article>
 
-          <!-- Fila Superior: Litigios + Auditorías -->
-          <div class="grid lg:grid-cols-2 gap-4">
-            <article class="p-8 rounded-xl bg-white/[0.08] flex flex-col justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F7] mb-3">
-                  Litigios y Reclamaciones
-                </p>
-                <h3 class="h-sub text-white mb-3.5">
-                  Defensa Judicial y Arbitrajes Corporativos
-                </h3>
-                <p class="text-[17px] text-white/80 leading-[1.6] mb-5">
-                  Patrocinio ante tribunales civiles, laborales, arbitrales (Juez Árbitro ICA) y Cortes Superiores en controversias contractuales, laborales, expropiatorias y reclamaciones contra multas administrativas.
-                </p>
-              </div>
-              <p class="pt-4 border-t border-white/10 text-xs uppercase tracking-[0.16em] text-white/65">
-                Tribunales Civiles · Laborales · Arbitraje ICA · Cortes
-              </p>
-            </article>
-
-            <article class="p-8 rounded-xl bg-white/[0.08] flex flex-col justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F7] mb-3">
-                  Auditoría y Cumplimiento
-                </p>
-                <h3 class="h-sub text-white mb-3.5">
-                  Auditorías Legales, Laborales y Control de Riesgos
-                </h3>
-                <p class="text-[17px] text-white/80 leading-[1.6] mb-5">
-                  Diagnóstico de pasivos contractuales, laborales y tributarios; conducción de investigaciones internas (incluida Ley Karin), saneamiento societario y diseño de marcos de control interno y cumplimiento.
-                </p>
-              </div>
-              <p class="pt-4 border-t border-white/10 text-xs uppercase tracking-[0.16em] text-white/65">
-                Cumplimiento Laboral · Control Interno · Due Diligence
-              </p>
-            </article>
+        <article data-reveal class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-10 border-b border-white/15">
+          <p class="eyebrow-dark md:col-span-3">Auditoría y Cumplimiento</p>
+          <div class="md:col-span-9">
+            <h3 class="h-sub text-white mb-4">Auditorías Legales, Laborales y Control de Riesgos</h3>
+            <p class="text-[17px] leading-[1.55] text-white/80 max-w-[62ch]"> Diagnóstico de pasivos contractuales, laborales y tributarios; conducción de investigaciones internas (incluida Ley Karin), saneamiento societario y diseño de marcos de control interno y cumplimiento. </p>
+            <p class="mt-6 text-[13px] uppercase tracking-[0.1em] text-white/65">Cumplimiento Laboral · Control Interno · Due Diligence</p>
           </div>
+        </article>
 
-          <!-- Fila Inferior: 3 Bloques Emblemáticos -->
-          <div class="grid lg:grid-cols-3 gap-4 mt-4">
-            <article class="p-8 rounded-xl bg-white/[0.08] flex flex-col justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mb-3">
-                  Vivienda y Gestión Inmobiliaria
-                </p>
-                <h3 class="h-sub text-white mb-3.5">
-                  Planes de Acompañamiento Social MINVU (D.S. N° 49)
-                </h3>
-                <div class="space-y-3 text-[15px] leading-[1.6] text-white/80">
-                  <p><span class="text-white font-semibold">EP SEREMAC:</span> Ayelén I y II, Las Rocas, Los Pinares, Desierto Florido y Vista Altos del Mar (Antofagasta).</p>
-                  <p><span class="text-white font-semibold">EP Gestora Más Hogar:</span> Los Aromos y Chañares (Mejillones); Jardines del Norte y Sur, Gustavo Le Paige, Lomas, Ríos y Quebradas del Loa (Calama); Las Bandurrias (Taltal) y Alto Bellavista (Antofagasta).</p>
-                </div>
-              </div>
-              <p class="mt-6 pt-4 border-t border-white/10 text-xs uppercase tracking-[0.16em] text-white/65">
-                Antofagasta · Mejillones · Calama · Taltal
-              </p>
-            </article>
-
-            <article class="p-8 rounded-xl bg-white/[0.08] flex flex-col justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mb-3">
-                  Sector Público y Saneamiento
-                </p>
-                <h3 class="h-sub text-white mb-3.5">
-                  Regularizaciones ante SII, SERVIU, DOM y CBR
-                </h3>
-                <p class="text-[17px] text-white/80 leading-[1.6]">
-                  Saneamiento de títulos de dominio, rectificación de deslindes, resolución de reparos registrales y copropiedades ante SII y SERVIU Región de Antofagasta, destacando <span class="text-white font-medium">Catalina Cruz</span> y <span class="text-white font-medium">Caparrosa</span>.
-                </p>
-              </div>
-              <p class="mt-6 pt-4 border-t border-white/10 text-xs uppercase tracking-[0.16em] text-white/65">
-                SII · SERVIU · DOM · CBR
-              </p>
-            </article>
-
-            <article class="p-8 rounded-xl bg-white/[0.08] flex flex-col justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mb-3">
-                  Movilidad Internacional
-                </p>
-                <h3 class="h-sub text-white mb-3.5">
-                  Migración Corporativa Multinacional
-                </h3>
-                <p class="text-[17px] text-white/80 leading-[1.6]">
-                  Permisos de trabajo y residencias para gerentes generales, gerentes de planta y sus familias en compañías mineras y energéticas: <span class="text-white font-medium">ABB Suiza</span>, <span class="text-white font-medium">Thiess Chile SpA</span> y <span class="text-white font-medium">Sierra Gorda SCM</span>.
-                </p>
-              </div>
-              <p class="mt-6 pt-4 border-t border-white/10 text-xs uppercase tracking-[0.16em] text-white/65">
-                ABB Suiza · Thiess Chile SpA · Sierra Gorda SCM
-              </p>
-            </article>
+        <article data-reveal class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-10 border-b border-white/15">
+          <p class="eyebrow-dark md:col-span-3">Vivienda y Gestión Inmobiliaria</p>
+          <div class="md:col-span-9">
+            <h3 class="h-sub text-white mb-4">Planes de Acompañamiento Social MINVU (D.S. N° 49)</h3>
+            <div class="space-y-3 text-[16px] leading-[1.55] text-white/80 max-w-[62ch]"> <p><span class="text-white font-semibold">EP SEREMAC:</span> Ayelén I y II, Las Rocas, Los Pinares, Desierto Florido y Vista Altos del Mar (Antofagasta).</p> <p><span class="text-white font-semibold">EP Gestora Más Hogar:</span> Los Aromos y Chañares (Mejillones); Jardines del Norte y Sur, Gustavo Le Paige, Lomas, Ríos y Quebradas del Loa (Calama); Las Bandurrias (Taltal) y Alto Bellavista (Antofagasta).</p> </div>
+            <p class="mt-6 text-[13px] uppercase tracking-[0.1em] text-white/65">Antofagasta · Mejillones · Calama · Taltal</p>
           </div>
+        </article>
 
+        <article data-reveal class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-10 border-b border-white/15">
+          <p class="eyebrow-dark md:col-span-3">Sector Público y Saneamiento</p>
+          <div class="md:col-span-9">
+            <h3 class="h-sub text-white mb-4">Regularizaciones ante SII, SERVIU, DOM y CBR</h3>
+            <p class="text-[17px] leading-[1.55] text-white/80 max-w-[62ch]"> Saneamiento de títulos de dominio, rectificación de deslindes, resolución de reparos registrales y copropiedades ante SII y SERVIU Región de Antofagasta, destacando <span class="text-white font-medium">Catalina Cruz</span> y <span class="text-white font-medium">Caparrosa</span>. </p>
+            <p class="mt-6 text-[13px] uppercase tracking-[0.1em] text-white/65">SII · SERVIU · DOM · CBR</p>
+          </div>
+        </article>
+
+        <article data-reveal class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-10 border-b border-white/15">
+          <p class="eyebrow-dark md:col-span-3">Movilidad Internacional</p>
+          <div class="md:col-span-9">
+            <h3 class="h-sub text-white mb-4">Migración Corporativa Multinacional</h3>
+            <p class="text-[17px] leading-[1.55] text-white/80 max-w-[62ch]"> Permisos de trabajo y residencias para gerentes generales, gerentes de planta y sus familias en compañías mineras y energéticas: <span class="text-white font-medium">ABB Suiza</span>, <span class="text-white font-medium">Thiess Chile SpA</span> y <span class="text-white font-medium">Sierra Gorda SCM</span>. </p>
+            <p class="mt-6 text-[13px] uppercase tracking-[0.1em] text-white/65">ABB Suiza · Thiess Chile SpA · Sierra Gorda SCM</p>
+          </div>
+        </article>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- =================================================================== -->
-    <!-- VISTA 6: CLIENTES                                                   -->
-    <!-- =================================================================== -->
-    <div id="view-clientes" data-view="clientes" class="spa-view">
-      <section id="clientes" class="bg-white py-16 sm:py-24">
-        <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-
-          <div class="grid lg:grid-cols-12 gap-8 items-end mb-12 pb-8 border-b border-hairline">
-            <div class="lg:col-span-6">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-crimson mb-3">
-                Clientes
-              </p>
-              <h2 class="h-section text-charcoalDark">
-                Empresas e instituciones asesoradas.
-              </h2>
-            </div>
-            <div class="lg:col-span-6">
-              <p class="text-[17px] text-charcoal max-w-lg leading-[1.55]">
-                Acompañamiento legal permanente a compañías mineras, constructoras, inmobiliarias, entidades patrocinantes y prestadores de servicios industriales.
-              </p>
-            </div>
+    <section id="clientes" class="bg-white py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div data-reveal class="grid lg:grid-cols-12 gap-8 lg:gap-20 items-end mb-14">
+          <div class="lg:col-span-6">
+            <p class="eyebrow mb-4">Clientes</p>
+            <h2 class="h-section text-charcoalDark">Empresas e instituciones asesoradas.</h2>
           </div>
-
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">ABB Suiza</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Thiess Chile SpA</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Sierra Gorda SCM</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">EP SEREMAC</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">EP Gestora Más Hogar</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Constructora Guzmán y Larraín</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Inmobiliaria Aconcagua</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Constructora Almagro</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Inmobiliaria Pocuro</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Constructora Santa Beatriz</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Constructora Loga</span>
-            </div>
-            <div class="rounded-xl px-6 py-8 flex items-center justify-center text-center bg-stoneLight hover:bg-[#EBEBED] transition-colors">
-              <span class="text-[16px] font-medium text-charcoalDark">Servicios Industriales del Norte</span>
-            </div>
-          </div>
-
-          <div class="mt-12 bg-stoneLight rounded-xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <p class="text-xl font-semibold text-charcoalDark mb-1">
-                Asesoría corporativa bajo estricta reserva profesional.
-              </p>
-              <p class="text-[17px] text-charcoal">
-                Coordine una reunión con nuestro equipo directivo para revisar las necesidades jurídicas de su empresa.
-              </p>
-            </div>
-            <a href="#contacto" onclick="navigateTo('contacto', event)" class="btn-primary shrink-0 text-center">
-              Coordinar Reunión &rarr;
-            </a>
-          </div>
-
+          <p class="lg:col-span-6 text-[17px] leading-[1.55] text-charcoal max-w-lg">Acompañamiento legal permanente a compañías mineras, constructoras, inmobiliarias, entidades patrocinantes y prestadores de servicios industriales.</p>
         </div>
-      </section>
-    </div>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 border-b border-[#D8D8DC]">
+          <li data-reveal style="--d:0ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">ABB Suiza</li>
+          <li data-reveal style="--d:50ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Thiess Chile SpA</li>
+          <li data-reveal style="--d:100ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Sierra Gorda SCM</li>
+          <li data-reveal style="--d:0ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">EP SEREMAC</li>
+          <li data-reveal style="--d:50ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">EP Gestora Más Hogar</li>
+          <li data-reveal style="--d:100ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Constructora Guzmán y Larraín</li>
+          <li data-reveal style="--d:0ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Inmobiliaria Aconcagua</li>
+          <li data-reveal style="--d:50ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Constructora Almagro</li>
+          <li data-reveal style="--d:100ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Inmobiliaria Pocuro</li>
+          <li data-reveal style="--d:0ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Constructora Santa Beatriz</li>
+          <li data-reveal style="--d:50ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Constructora Loga</li>
+          <li data-reveal style="--d:100ms" class="border-t border-[#D8D8DC] py-5 text-[20px] font-medium leading-[1.3] text-charcoalDark">Servicios Industriales del Norte</li>
+          </ul>
+        <div data-reveal class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p class="text-[22px] font-semibold leading-[1.3] text-charcoalDark mb-2">Asesoría corporativa bajo estricta reserva profesional.</p>
+            <p class="text-[17px] leading-[1.55] text-charcoal max-w-xl">Coordine una reunión con nuestro equipo directivo para revisar las necesidades jurídicas de su empresa.</p>
+          </div>
+          <a href="#contacto" onclick="navigateTo('contacto', event)" class="btn-primary shrink-0 text-center">Coordinar Reunión &rarr;</a>
+        </div>
+      </div>
+    </section>
 
-    <!-- =================================================================== -->
-    <!-- VISTA 7: PREGUNTAS FRECUENTES                                       -->
-    <!-- =================================================================== -->
-    <div id="view-faq" data-view="faq" class="spa-view">
-      <section id="faq" class="bg-stoneLight py-16 sm:py-24">
-        <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-          <div class="grid lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-4">
+    <section id="faq" class="bg-stoneLight py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <div data-reveal class="lg:col-span-4">
               <p class="text-xs font-semibold uppercase tracking-[0.18em] text-crimson mb-3">
                 Preguntas Frecuentes
               </p>
@@ -1470,9 +975,8 @@
                 Ir a Contacto &rarr;
               </a>
             </div>
-
-            <div class="lg:col-span-8 divide-y divide-hairline rounded-xl bg-white overflow-hidden">
-              <details class="group p-6 sm:px-8" open>
+          <div data-reveal style="--d:60ms" class="lg:col-span-8 divide-y divide-[#D8D8DC] border-t border-b border-[#D8D8DC]">
+              <details class="group py-6" open>
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
                   <span class="text-[17px] text-charcoalDark font-semibold">
                     ¿Cómo procede el estudio ante una demanda, multa o fiscalización en curso?
@@ -1483,8 +987,7 @@
                   El equipo directivo del área correspondiente revisa los antecedentes con prioridad para verificar plazos legales, resguardar la prueba documental y definir la estrategia de defensa ante tribunales u organismos fiscalizadores.
                 </p>
               </details>
-
-              <details class="group p-6 sm:px-8">
+              <details class="group py-6">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
                   <span class="text-[17px] text-charcoalDark font-semibold">
                     ¿Qué alcance tiene una auditoría legal preventiva para empresas?
@@ -1495,8 +998,7 @@
                   Comprende la revisión de contratos comerciales y laborales, estructura societaria, subcontratación, reglamentos internos y cumplimiento regulatorio, entregando a la gerencia una matriz priorizada de riesgos y un plan de regularización.
                 </p>
               </details>
-
-              <details class="group p-6 sm:px-8">
+              <details class="group py-6">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
                   <span class="text-[17px] text-charcoalDark font-semibold">
                     ¿Acompañan proyectos inmobiliarios en todas sus etapas?
@@ -1507,8 +1009,7 @@
                   Sí. Integramos criterio jurídico y técnico en estudios de título, contratos de construcción, tramitaciones ante DOM, SERVIU, SII y Conservador de Bienes Raíces, además de copropiedad bajo la Ley N° 21.442.
                 </p>
               </details>
-
-              <details class="group p-6 sm:px-8">
+              <details class="group py-6">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
                   <span class="text-[17px] text-charcoalDark font-semibold">
                     ¿Bajo qué modalidades de honorarios y cobertura territorial operan?
@@ -1519,23 +1020,18 @@
                   Operamos mediante asesoría corporativa mensual, presupuesto cerrado por proyecto o patrocinio judicial, siempre acordados por escrito de forma previa. Atendemos desde Antofagasta con coordinación directa en Santiago, Temuco y todo el país.
                 </p>
               </details>
-            </div>
-          </div>
+              </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- =================================================================== -->
-    <!-- VISTA 8: CONTACTO CONFIDENCIAL (NETLIFY FORMS)                      -->
-    <!-- =================================================================== -->
-    <div id="view-contacto" data-view="contacto" class="spa-view">
-      <section id="contacto" class="bg-white py-16 sm:py-24">
+    <section id="contacto" class="bg-white py-16 sm:py-28">
         <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
 
           <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
             <!-- Columna Izquierda -->
-            <div class="lg:col-span-5">
+            <div data-reveal class="lg:col-span-5">
               <p class="text-xs font-semibold uppercase tracking-[0.18em] text-crimson mb-3">
                 Contacto Confidencial
               </p>
@@ -1595,8 +1091,8 @@
             </div>
 
             <!-- Columna Derecha: Formulario Netlify Forms -->
-            <div class="lg:col-span-7">
-              <div id="contactFormCard" class="bg-stoneLight rounded-xl p-8 sm:p-10">
+            <div data-reveal style="--d:60ms" class="lg:col-span-7">
+              <div id="contactFormCard" class="bg-stoneLight rounded-2xl p-8 sm:p-10">
 
                 <div id="formErrorBanner" class="hidden mb-6 p-4 border-l-2 border-crimson bg-crimson/5 text-sm text-crimson font-medium" role="alert"></div>
 
@@ -1771,7 +1267,6 @@
           </div>
         </div>
       </section>
-    </div>
 
   </main>
 
@@ -1840,180 +1335,76 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- SCRIPTS SPA                                                           -->
-  <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. ENRUTADOR SPA
+    // 1. NAVEGACIÓN DE PÁGINA CONTINUA
+    //    Los enlaces bajan suavemente a cada sección. La compensación del
+    //    encabezado fijo la define "scroll-padding-top" en el CSS, y el
+    //    desplazamiento suave se desactiva solo si el usuario pide menos movimiento.
     // -----------------------------------------------------------------------
-    const VIEW_META = {
-      inicio:      { title: 'Torres Moraga Abogados Asociados | Estudio Jurídico Corporativo en Chile', navKey: 'inicio' },
-      servicios:   { title: 'Servicios Jurídicos | Torres Moraga Abogados', navKey: 'servicios' },
-      estudio:     { title: 'El Estudio | Torres Moraga Abogados', navKey: 'estudio' },
-      equipo:      { title: 'Equipo Profesional | Torres Moraga Abogados', navKey: 'equipo' },
-      experiencia: { title: 'Experiencia | Torres Moraga Abogados', navKey: 'experiencia' },
-      clientes:    { title: 'Clientes | Torres Moraga Abogados', navKey: 'clientes' },
-      faq:         { title: 'Preguntas Frecuentes | Torres Moraga Abogados', navKey: '' },
-      contacto:    { title: 'Contacto Confidencial | Torres Moraga Abogados', navKey: 'contacto' }
-    };
+    const SECTION_IDS = ['inicio', 'servicios', 'estudio', 'equipo', 'experiencia', 'clientes', 'faq', 'contacto'];
 
-    let currentView = 'inicio';
-
-    function navigateTo(viewId, event = null, pushHistory = true) {
+    function navigateTo(sectionId, event = null) {
       if (event) event.preventDefault();
+      const id = SECTION_IDS.includes(sectionId) ? sectionId : 'inicio';
+      const target = document.getElementById(id);
+      if (!target) return;
 
-      const targetView = VIEW_META[viewId] ? viewId : 'inicio';
-      const targetEl = document.getElementById(`view-${targetView}`);
-      if (!targetEl) return;
-
-      document.querySelectorAll('.spa-view').forEach((el) => {
-        el.classList.remove('is-active');
+      // El menú móvil se cierra primero: forma parte del encabezado y, al plegarse, desplazaría la página.
+      closeMobileMenu();
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ block: 'start' });
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
       });
+    }
 
-      void targetEl.offsetWidth;
-      targetEl.classList.add('is-active');
-      currentView = targetView;
-
-      const activeNavKey = VIEW_META[targetView].navKey;
+    // Resalta en el menú la sección que se está leyendo
+    function setActiveNav(id) {
       document.querySelectorAll('[data-nav]').forEach((link) => {
-        const isMatch = link.getAttribute('data-nav') === activeNavKey;
+        const isMatch = link.getAttribute('data-nav') === id;
         link.classList.toggle('is-active', isMatch);
-        if (isMatch) {
-          link.setAttribute('aria-current', 'page');
-        } else {
-          link.removeAttribute('aria-current');
-        }
+        if (isMatch) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
-
-      const ctaBtn = document.querySelector('[data-nav-cta="contacto"]');
-      if (ctaBtn) {
-        const isContact = targetView === 'contacto';
-        ctaBtn.classList.toggle('bg-charcoalDark', isContact);
-        ctaBtn.classList.toggle('bg-crimson', !isContact);
-        ctaBtn.classList.toggle('hover:bg-crimsonHover', !isContact);
-      }
-
       document.querySelectorAll('[data-mobile-nav]').forEach((link) => {
-        const isMatch = link.getAttribute('data-mobile-nav') === targetView;
+        const isMatch = link.getAttribute('data-mobile-nav') === id;
         link.classList.toggle('text-crimson', isMatch);
         link.classList.toggle('text-charcoalDark', !isMatch);
       });
-
-      closeMobileMenu();
-
-      document.title = VIEW_META[targetView].title;
-      if (pushHistory) {
-        const newHash = `#${targetView}`;
-        if (window.location.hash !== newHash) {
-          try {
-            history.pushState({ view: targetView }, '', newHash);
-          } catch (e) {}
-        }
-      }
-
-      window.scrollTo(0, 0);
     }
 
-    function resolveViewFromHash() {
-      const raw = (window.location.hash || '').replace(/^#/, '').trim();
-      return VIEW_META[raw] ? raw : 'inicio';
-    }
-
-    window.addEventListener('popstate', () => {
-      navigateTo(resolveViewFromHash(), null, false);
-    });
-
-    window.addEventListener('hashchange', () => {
-      const hashView = resolveViewFromHash();
-      if (hashView !== currentView) {
-        navigateTo(hashView, null, false);
-      }
-    });
-
-    // -----------------------------------------------------------------------
-    // 2. SELECTOR EDITORIAL DE PORTADA
-    // -----------------------------------------------------------------------
-    const HERO_SLIDES = [
-      {
-        title: 'Defensa judicial, auditorías legales y asesoría corporativa e inmobiliaria.',
-        description: 'Resguardamos el patrimonio y la continuidad operacional de empresas, constructoras e inversionistas mediante patrocinio judicial, cumplimiento preventivo y criterio técnico-regulatorio, con atención directa del equipo directivo.',
-        primaryLabel: 'Servicios Jurídicos',
-        primaryView: 'servicios',
-        secondaryLabel: 'Coordinar Reunión',
-        secondaryView: 'contacto'
-      },
-      {
-        title: 'Defensa en juicio y prevención de contingencias laborales, contractuales y administrativas.',
-        description: 'Representamos a empresas ante tribunales civiles, laborales, arbitrales y organismos públicos. Realizamos auditorías legales, revisiones contractuales, investigaciones internas y defensa frente a multas.',
-        primaryLabel: 'Ver Servicios',
-        primaryView: 'servicios',
-        secondaryLabel: 'Coordinar Reunión',
-        secondaryView: 'contacto'
-      },
-      {
-        title: 'Respaldo jurídico y técnico para proyectos inmobiliarios y de construcción.',
-        description: 'Acompañamos desarrollos inmobiliarios y contratos de obra desde los estudios de título hasta la regularización ante DOM, SERVIU, SII, Conservador de Bienes Raíces y copropiedad bajo la Ley N° 21.442.',
-        primaryLabel: 'Ver Experiencia',
-        primaryView: 'experiencia',
-        secondaryLabel: 'Coordinar Reunión',
-        secondaryView: 'contacto'
-      }
-    ];
-
-    let activeHeroIndex = 0;
-
-    function handleHeroCtaClick(el, event) {
-      const view = el.getAttribute('data-hero-target') || 'contacto';
-      navigateTo(view, event);
-    }
-
-    function setHeroSlide(index) {
-      const normalized = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
-      if (normalized === activeHeroIndex) return;
-      activeHeroIndex = normalized;
-
-      const contentBox = document.getElementById('heroSlideContent');
-      const titleEl = document.getElementById('heroTitle');
-      const descEl = document.getElementById('heroDescription');
-      const primaryEl = document.getElementById('heroPrimaryCta');
-      const secondaryEl = document.getElementById('heroSecondaryCta');
-
-      HERO_SLIDES.forEach((_, idx) => {
-        const tab = document.getElementById(`heroTab-${idx}`);
-        if (!tab) return;
-        const isActive = idx === activeHeroIndex;
-        tab.setAttribute('aria-selected', String(isActive));
-        tab.classList.toggle('border-crimson', isActive);
-        tab.classList.toggle('text-white', isActive);
-        tab.classList.toggle('border-white/30', !isActive);
-        tab.classList.toggle('text-white/65', !isActive);
+    if ('IntersectionObserver' in window) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveNav(entry.target.id === 'faq' ? '' : entry.target.id);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
       });
-
-      if (!contentBox) return;
-      contentBox.classList.add('is-fading');
-
-      setTimeout(() => {
-        const slide = HERO_SLIDES[activeHeroIndex];
-        if (titleEl) titleEl.textContent = slide.title;
-        if (descEl) descEl.textContent = slide.description;
-        if (primaryEl) {
-          primaryEl.textContent = slide.primaryLabel;
-          primaryEl.setAttribute('href', `#${slide.primaryView}`);
-          primaryEl.setAttribute('data-hero-target', slide.primaryView);
-        }
-        if (secondaryEl) {
-          secondaryEl.textContent = slide.secondaryLabel;
-          secondaryEl.setAttribute('href', `#${slide.secondaryView}`);
-          secondaryEl.setAttribute('data-hero-target', slide.secondaryView);
-        }
-        contentBox.classList.remove('is-fading');
-      }, 200);
     }
 
-    function stepHeroSlide(delta) {
-      setHeroSlide(activeHeroIndex + delta);
-    }
+    // -----------------------------------------------------------------------
+    // 2. APARICIÓN SUAVE AL DESPLAZARSE (una sola vez por bloque)
+    // -----------------------------------------------------------------------
+    (function () {
+      const items = Array.from(document.querySelectorAll('[data-reveal]'));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window) || reduce) {
+        items.forEach((el) => el.classList.add('is-in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+      items.forEach((el) => io.observe(el));
+    })();
 
     // -----------------------------------------------------------------------
     // 3. FILTRO DE SERVICIOS
@@ -2063,7 +1454,10 @@
         void formCard.offsetWidth;
         formCard.classList.add('form-flash');
       }
-      setTimeout(() => document.getElementById('inputNameCompany')?.focus(), 180);
+      // En celulares no se abre el teclado solo; en computador el cursor queda en el primer campo.
+      if (window.matchMedia('(pointer: fine)').matches) {
+        setTimeout(() => document.getElementById('inputNameCompany')?.focus({ preventScroll: true }), 450);
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -2216,12 +1610,6 @@
       submittedRecord = null;
     }
 
-    // -----------------------------------------------------------------------
-    // 7. INICIALIZACIÓN
-    // -----------------------------------------------------------------------
-    document.addEventListener('DOMContentLoaded', () => {
-      navigateTo(resolveViewFromHash(), null, false);
-    });
   </script>
 </body>
 </html>
