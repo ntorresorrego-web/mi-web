@@ -225,6 +225,9 @@
 
     /* En la portada el indicador activo es claro (el rojo no contrasta sobre fondo oscuro) */
     [role="tab"].border-crimson { border-color: var(--text-on-dark); }
+    /* Pestañas inactivas: texto claro con contraste >= 4,5:1 incluso sobre el punto más claro de la foto */
+    [role="tab"][aria-selected="false"] { color: rgba(245, 245, 247, 0.9); }
+    [role="tab"][aria-selected="false"]:hover { color: #FFFFFF; }
 
     /* Vistas SPA con transición sobria */
     .spa-view {
@@ -567,7 +570,7 @@
               type="button"
               onclick="stepHeroSlide(-1)"
               aria-label="Anterior"
-              class="w-11 h-11 border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0"
+              class="w-11 h-11 border border-white/70 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0"
             >
               <span aria-hidden="true" class="text-sm leading-none">&larr;</span>
             </button>
@@ -611,7 +614,7 @@
               type="button"
               onclick="stepHeroSlide(1)"
               aria-label="Siguiente"
-              class="w-11 h-11 border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0"
+              class="w-11 h-11 border border-white/70 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0"
             >
               <span aria-hidden="true" class="text-sm leading-none">&rarr;</span>
             </button>
