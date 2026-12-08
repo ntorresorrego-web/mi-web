@@ -8,9 +8,10 @@
     const SECTION_IDS = ['inicio', 'estudio', 'experiencia', 'clientes', 'noticias', 'faq', 'contacto'];
 
     // Servicios y Quiénes somos son páginas propias: los enlaces antiguos (/#servicios, /#equipo) se redirigen.
+    if (location.hash === '#equipo' && !document.getElementById('equipo')) location.replace('nuestro-equipo.html');
     if (document.getElementById('inicio')) {
       if (location.hash === '#servicios') location.replace('servicios.html');
-      if (location.hash === '#equipo') location.replace('quienes-somos.html#equipo');
+
     }
 
     function navigateTo(sectionId, event = null) {
@@ -373,6 +374,46 @@
       sort.addEventListener('change', apply);
       more.addEventListener('click', () => { expanded = !expanded; apply(); });
       apply();
+    })();
+
+    // -----------------------------------------------------------------------
+    // 8. MENÚ DESPLEGABLE ("¿Quiénes somos?"): se abre con el cursor o con el teclado (CSS);
+    //    Escape lo cierra.
+    // -----------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const dd = document.activeElement && document.activeElement.closest('.nav-dd');
+      if (dd) document.activeElement.blur();
+    });
+
+    // -----------------------------------------------------------------------
+    // 9. APARICIÓN SUAVE AL DESPLAZARSE
+    //    Opacidad y 12 px de desplazamiento, 260 ms por elemento, con un escalonado corto entre hermanos.
+    //    Mejora progresiva: la clase que oculta se agrega justo antes de observar; si algo falla, todo queda visible.
+    //    Sin efecto con "reducir movimiento". Nunca en la portada, el encabezado ni el pie.
+    // -----------------------------------------------------------------------
+    (function () {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = [];
+      document.querySelectorAll('main > section:not(#inicio) > div > *').forEach((block) => {
+        if (block.hasAttribute('data-stagger')) {
+          Array.from(block.children).forEach((child, i) => targets.push([child, i]));
+        } else {
+          targets.push([block, 0]);
+        }
+      });
+      if (!targets.length) return;
+      targets.forEach(([el, i]) => { el.classList.add('rv'); el.style.setProperty('--rv-d', Math.min(i, 5) * 70 + 'ms'); });
+      document.documentElement.classList.add('reveal-ready');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      targets.forEach(([el]) => io.observe(el));
     })();
 
   // Funciones usadas desde atributos onclick del HTML

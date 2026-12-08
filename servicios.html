@@ -65,7 +65,10 @@
       </a>
       <nav class="hidden lg:flex items-center gap-6 text-[13px] font-semibold uppercase tracking-[0.06em] text-charcoalDark" aria-label="Navegación principal">
         <a href="index.html#inicio" data-nav="inicio" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Inicio</a>
-        <a href="quienes-somos.html" data-nav-page class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">¿Quiénes somos?</a>
+        <div class="nav-dd relative">
+          <a href="quienes-somos.html" data-nav-page class="nav-tab hover:text-crimson inline-flex items-center gap-1.5 justify-center min-h-[44px]">¿Quiénes somos?<svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5"/></svg></a>
+          <div class="dd-panel"><a href="quienes-somos.html" class="dd-item">Quiénes somos</a><a href="nuestro-equipo.html" class="dd-item">Nuestro equipo</a></div>
+        </div>
         <a href="servicios.html" data-nav-page aria-current="page" class="nav-tab is-active hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Servicios</a>
         <a href="index.html#experiencia" data-nav="experiencia" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Experiencia</a>
         <a href="index.html#clientes" data-nav="clientes" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Clientes</a>
@@ -80,7 +83,8 @@
     <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-hairline max-h-[calc(100vh-64px)] overflow-y-auto overscroll-contain">
       <div class="px-5 py-4 flex flex-col">
         <a href="index.html#inicio" data-mobile-nav="inicio" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Inicio</a>
-        <a href="quienes-somos.html" data-mobile-page class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">¿Quiénes somos?</a>
+        <a href="quienes-somos.html" data-mobile-page class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Quiénes somos</a>
+        <a href="nuestro-equipo.html" data-mobile-page class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Nuestro equipo</a>
         <a href="servicios.html" data-mobile-page aria-current="page" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-crimson">Servicios jurídicos</a>
         <a href="index.html#experiencia" data-mobile-nav="experiencia" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Experiencia</a>
         <a href="index.html#clientes" data-mobile-nav="clientes" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Clientes</a>
@@ -115,7 +119,7 @@
     </section>
     <section id="servicios" class="bg-white pb-10 sm:pb-12">
       <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
-        <div id="servicesGrid" class="divide-y divide-[#E4E4E5] border-t border-[#E4E4E5]">
+        <div id="servicesGrid" data-stagger class="divide-y divide-[#E4E4E5] border-t border-[#E4E4E5]">
         <article data-category="litigios" data-expandable class="service-card grid md:grid-cols-2 gap-x-14 gap-y-8 items-center py-10 sm:py-14">
           <figure class="illus aspect-[4/3] md:order-2" data-slot="servicio-1"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M150 500H650M180 478H620M210 456H590"/><rect x="225" y="250" width="30" height="206"/><rect x="291" y="250" width="30" height="206"/><rect x="357" y="250" width="30" height="206"/><rect x="423" y="250" width="30" height="206"/><rect x="489" y="250" width="30" height="206"/><rect x="555" y="250" width="30" height="206"/><path d="M190 250H610V226H190Z"/><path d="M190 226L400 120L610 226Z"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="400" cy="180" r="16"/></g></svg><img src="https://res.cloudinary.com/dwfwfliz/image/upload/f_auto/q_auto/0dddb156-c462-4046-aa75-47f3907fa1c9.webp" alt="Defensa judicial, arbitrajes y reclamaciones" referrerpolicy="no-referrer" loading="lazy" class="photo absolute inset-0" onerror="this.style.display='none';" /></figure>
           <div>
@@ -223,7 +227,8 @@
           <p class="text-[15px] font-semibold text-white mb-3">Navegación</p>
           <ul class="grid grid-cols-2 gap-x-4 text-[15px]">
             <li><a href="index.html#inicio" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Inicio</a></li>
-            <li><a href="quienes-somos.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">¿Quiénes somos?</a></li>
+            <li><a href="quienes-somos.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Quiénes somos</a></li>
+            <li><a href="nuestro-equipo.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Nuestro equipo</a></li>
             <li><a href="servicios.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Servicios jurídicos</a></li>
             <li><a href="index.html#experiencia" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Experiencia</a></li>
             <li><a href="index.html#clientes" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Clientes</a></li>

@@ -95,8 +95,9 @@
     /* ============ Fotografía ============ */
     .photo-frame { position: relative; overflow: hidden; border-radius: var(--radius-photo); }
     .photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .hero-photo { border-radius: 0; width: 100%; aspect-ratio: 4 / 3; }
-    @media (min-width: 1024px) { .hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; aspect-ratio: auto; } }
+    .hero-photo { position: relative; border-radius: 0; width: 100%; aspect-ratio: 4 / 3; }
+    .hero-photo .photo { position: absolute; inset: 0; }
+    @media (min-width: 1024px) { .hero-photo { aspect-ratio: auto; min-height: 640px; } }
     .photo-slot { overflow: hidden; border-radius: var(--radius-photo); background: #E8E8ED; }
     .photo-slot:empty { display: none; }
     .photo-slot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
@@ -148,32 +149,6 @@
     .js .expander { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 260ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 260ms; }
     .js [data-open] > .expander, .js [data-open] .expander { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
 
-    /* ============ Tarjetas del equipo ============ */
-    .member { position: relative; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px; background: #26282C; color: #FFFFFF; aspect-ratio: 4 / 5; }
-    .member-media { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; }
-    .member-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: grayscale(1); }
-    .member-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #E5E5EA; }
-    .member-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 17, 19, 0.94) 0%, rgba(15, 17, 19, 0.74) 38%, rgba(15, 17, 19, 0) 68%); }
-    .member-veil-open { position: absolute; inset: 0; background: rgba(15, 17, 19, 0.9); opacity: 0; transition: opacity 260ms var(--ease-out); }
-    .js .member[data-open] .member-veil-open, html:not(.js) .member-veil-open { opacity: 1; }
-    .member-body { position: relative; z-index: 2; padding: 20px; }
-    /* La sombra se ancla al bloque de texto (no a la altura de la tarjeta): nombre y cargo siempre sobre fondo oscuro,
-       aunque la fotografía sea clara. Se extiende 90 px sobre el texto y se desvanece solo ahí. */
-    .member-body::before {
-      content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: -90px; pointer-events: none;
-      background: linear-gradient(to top, rgba(15, 17, 19, 0.94) 0, rgba(15, 17, 19, 0.94) calc(100% - 90px), rgba(15, 17, 19, 0) 100%);
-    }
-    .member-toggle {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px;
-      background: var(--accent); color: #FFFFFF; font-size: 14px; font-weight: 600; margin-top: 12px;
-      -webkit-tap-highlight-color: transparent; transition: background-color 200ms var(--ease), transform 160ms var(--ease-out);
-    }
-    .member-toggle:active { transform: scale(0.97); }
-    @media (hover: hover) and (pointer: fine) { .member-toggle:hover { background: var(--accent-hover); } }
-    html:not(.js) .member-toggle { display: none; }
-    .member-list li::before { content: "\2013\00a0"; }
-    .member :focus-visible { outline-color: #FFFFFF; }
-
     /* ============ Pie de página con fotografía de fondo ============ */
     .site-footer { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #D1D1D6; }
     .site-footer-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
@@ -183,3 +158,36 @@
     @media (hover: hover) and (pointer: fine) { .more-link.more-link--dark:hover { color: #FFFFFF; } }
     html:not(.js) .news-controls, html:not(.js) .news-more { display: none; }
     .illus > .photo { z-index: 1; }
+
+    /* ============ Botón "Ver más" del equipo ============ */
+    .pill-link {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 26px; border-radius: 999px;
+      background: var(--accent); color: #FFFFFF; font-size: 15px; font-weight: 600;
+      -webkit-tap-highlight-color: transparent; transition: background-color 200ms var(--ease), transform 160ms var(--ease-out);
+    }
+    .pill-link:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) { .pill-link:hover { background: var(--accent-hover); } }
+
+    /* ============ Menú desplegable ============ */
+    .dd-panel {
+      position: absolute; top: 100%; left: -12px; z-index: 60; min-width: 230px; padding: 8px;
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px;
+      opacity: 0; visibility: hidden; transform: translateY(-4px);
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s linear 160ms;
+    }
+    .nav-dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    @media (hover: hover) and (pointer: fine) { .nav-dd:hover .dd-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; } }
+    .dd-item {
+      display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px;
+      font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink);
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+    .dd-item[aria-current="page"] { color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) { .dd-item:hover { background: var(--stone); color: var(--accent); } }
+
+    /* ============ Aparición suave al desplazarse ============ */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-ready .rv { opacity: 0; transform: translateY(12px); transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
+      .reveal-ready .rv.is-in { opacity: 1; transform: none; }
+    }
+    @media print { .reveal-ready .rv { opacity: 1 !important; transform: none !important; } }
