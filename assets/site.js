@@ -5,11 +5,12 @@
     //    (el CSS define el desplazamiento suave y "scroll-margin-top" compensa el encabezado fijo).
     //    En Servicios y Equipo, los mismos enlaces llevan a la página principal.
     // -----------------------------------------------------------------------
-    const SECTION_IDS = ['inicio', 'estudio', 'experiencia', 'clientes', 'faq', 'contacto'];
+    const SECTION_IDS = ['inicio', 'estudio', 'experiencia', 'clientes', 'noticias', 'faq', 'contacto'];
 
-    // Servicios y Equipo ahora son páginas propias: los enlaces antiguos (/#servicios, /#equipo) se redirigen.
-    if (document.getElementById('inicio') && (location.hash === '#servicios' || location.hash === '#equipo')) {
-      location.replace(location.hash.slice(1) + '.html');
+    // Servicios y Quiénes somos son páginas propias: los enlaces antiguos (/#servicios, /#equipo) se redirigen.
+    if (document.getElementById('inicio')) {
+      if (location.hash === '#servicios') location.replace('servicios.html');
+      if (location.hash === '#equipo') location.replace('quienes-somos.html#equipo');
     }
 
     function navigateTo(sectionId, event = null) {
@@ -73,7 +74,8 @@
           const el = document.getElementById(id);
           if (el && el.getBoundingClientRect().top <= probe) current = id;
         });
-        setActiveNav(current === 'faq' ? '' : current);
+        // Sin enlace propio en el menú: "El estudio" se agrupa con Inicio y "Preguntas frecuentes" no resalta nada.
+        setActiveNav(current === 'faq' ? '' : (current === 'estudio' ? 'inicio' : current));
       };
       const scheduleSpy = () => {
         if (spyPending) return;
@@ -324,6 +326,54 @@
       submittedRecord = null;
     }
 
+
+    // -----------------------------------------------------------------------
+    // 7. NOTICIAS: búsqueda, filtro por tema, orden y "Ver más"
+    // -----------------------------------------------------------------------
+    (function () {
+      const list = document.getElementById('newsList');
+      if (!list) return;
+      const items = Array.from(list.querySelectorAll('.news-item'));
+      const search = document.getElementById('newsSearch');
+      const sort = document.getElementById('newsSort');
+      const more = document.getElementById('newsMore');
+      const empty = document.getElementById('newsEmpty');
+      const chips = Array.from(document.querySelectorAll('[data-news-filter]'));
+      const LIMIT = 6;
+      let category = 'all';
+      let expanded = false;
+      const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+      function apply() {
+        const q = norm(search.value.trim());
+        const matches = items.filter((li) => (category === 'all' || li.dataset.cat === category) && (!q || li.dataset.search.includes(q)));
+        const oldFirst = sort.value === 'old';
+        matches.sort((a, b) => {
+          const da = a.dataset.date, db = b.dataset.date;
+          if (!da && !db) return 0;
+          if (!da) return 1;           // las que no tienen fecha van siempre al final
+          if (!db) return -1;
+          const cmp = da < db ? -1 : da > db ? 1 : 0;
+          return oldFirst ? cmp : -cmp;
+        });
+        matches.forEach((li) => list.appendChild(li));
+        items.forEach((li) => li.classList.add('hidden'));
+        matches.forEach((li, i) => li.classList.toggle('hidden', !expanded && i >= LIMIT));
+        empty.classList.toggle('hidden', matches.length > 0);
+        more.classList.toggle('hidden', matches.length <= LIMIT);
+        more.textContent = expanded ? more.getAttribute('data-open-label') : more.getAttribute('data-closed-label');
+        more.setAttribute('aria-expanded', String(expanded));
+      }
+      chips.forEach((chip) => chip.addEventListener('click', () => {
+        category = chip.getAttribute('data-news-filter');
+        chips.forEach((c) => { const on = c === chip; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
+        apply();
+      }));
+      search.addEventListener('input', apply);
+      sort.addEventListener('change', apply);
+      more.addEventListener('click', () => { expanded = !expanded; apply(); });
+      apply();
+    })();
 
   // Funciones usadas desde atributos onclick del HTML
   Object.assign(window, { navigateTo, toggleExpand, filterServices, selectAreaAndContact, toggleMobileMenu, closeMobileMenu, handleContactSubmit, sendReceiptViaMailto, copyReceiptText, resetContactForm });

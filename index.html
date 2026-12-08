@@ -147,11 +147,11 @@
       </a>
       <nav class="hidden lg:flex items-center gap-6 text-[13px] font-semibold uppercase tracking-[0.06em] text-charcoalDark" aria-label="Navegación principal">
         <a href="#inicio" data-nav="inicio" onclick="navigateTo('inicio', event)" class="nav-tab is-active hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Inicio</a>
-        <a href="#estudio" data-nav="estudio" onclick="navigateTo('estudio', event)" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">El estudio</a>
+        <a href="quienes-somos.html" data-nav-page class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">¿Quiénes somos?</a>
         <a href="servicios.html" data-nav-page class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Servicios</a>
-        <a href="equipo.html" data-nav-page class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Equipo</a>
         <a href="#experiencia" data-nav="experiencia" onclick="navigateTo('experiencia', event)" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Experiencia</a>
         <a href="#clientes" data-nav="clientes" onclick="navigateTo('clientes', event)" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Clientes</a>
+        <a href="#noticias" data-nav="noticias" onclick="navigateTo('noticias', event)" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Noticias</a>
         <a href="#contacto" data-nav="contacto" onclick="navigateTo('contacto', event)" class="nav-tab hover:text-crimson inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Contacto</a>
       </nav>
       <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 text-charcoalDark border border-hairline hover:border-charcoalDark rounded-full transition-colors cursor-pointer">
@@ -162,11 +162,11 @@
     <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-hairline max-h-[calc(100vh-64px)] overflow-y-auto overscroll-contain">
       <div class="px-5 py-4 flex flex-col">
         <a href="#inicio" data-mobile-nav="inicio" onclick="navigateTo('inicio', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-crimson">Inicio</a>
-        <a href="#estudio" data-mobile-nav="estudio" onclick="navigateTo('estudio', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">El estudio</a>
+        <a href="quienes-somos.html" data-mobile-page class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">¿Quiénes somos?</a>
         <a href="servicios.html" data-mobile-page class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Servicios jurídicos</a>
-        <a href="equipo.html" data-mobile-page class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Equipo profesional</a>
         <a href="#experiencia" data-mobile-nav="experiencia" onclick="navigateTo('experiencia', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Experiencia</a>
         <a href="#clientes" data-mobile-nav="clientes" onclick="navigateTo('clientes', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Clientes</a>
+        <a href="#noticias" data-mobile-nav="noticias" onclick="navigateTo('noticias', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Noticias</a>
         <a href="#faq" data-mobile-nav="faq" onclick="navigateTo('faq', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Preguntas frecuentes</a>
         <a href="#contacto" data-mobile-nav="contacto" onclick="navigateTo('contacto', event)" class="flex items-center min-h-[48px] border-b border-hairline text-[16px] font-semibold text-charcoalDark">Contacto</a>
         <a href="tel:+56552935965" class="flex items-center min-h-[48px] text-[16px] font-semibold text-charcoalDark">+56 55 293 5965</a>
@@ -214,7 +214,7 @@
           <div class="lg:col-span-6">
             <p class="text-[17px] leading-[1.6] text-charcoal mb-4">Torres Moraga Abogados Asociados presta asesoría jurídica corporativa, defensa judicial y consultoría regulatoria, combinando litigación especializada, experiencia directiva en el sector público y criterio técnico en construcción.</p>
             <p class="text-[17px] leading-[1.6] text-charcoal mb-5">Desde nuestra casa matriz en Antofagasta proyectamos cobertura en toda la Macrozona Norte y coordinación corporativa, notarial y judicial directa en Santiago y Temuco.</p>
-            <a href="equipo.html" class="text-link">Equipo profesional</a>
+            <a href="quienes-somos.html#equipo" class="text-link">Equipo profesional</a>
           </div>
         </div>
 
@@ -260,42 +260,64 @@
     <section id="experiencia" class="bg-ink text-[#F5F5F7] py-16 sm:py-28">
       <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
         <div class="mb-14"><h2 class="h-section text-white max-w-[20em]">Trayectoria en litigios, auditorías y gestión de proyectos.</h2></div>
-        <figure class="photo-slot aspect-[21/9] mb-10" data-slot="terreno"><img src="https://res.cloudinary.com/dwfwfliz/image/upload/f_auto,q_auto/arton69853" alt="Mina a rajo abierto al atardecer" referrerpolicy="no-referrer" loading="lazy" onerror="this.closest('figure').style.display='none';" /></figure>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="flex flex-col bg-[#22252A] rounded-lg p-8">
+        <figure class="photo-slot aspect-[21/9] mb-10" data-slot="terreno"><!-- FOTO DE TRABAJO EN TERRENO: pegue aquí, sin espacios alrededor, una etiqueta como <img src="URL" alt="Descripción de la foto" loading="lazy"> --></figure>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          <article data-expandable class="flex flex-col bg-[#22252A] rounded-lg p-8">
             <p><span class="tag">Litigios y reclamaciones</span></p>
-            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-4">Defensa judicial y arbitrajes corporativos</h3>
-            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Patrocinio ante tribunales civiles, laborales, arbitrales (Juez Árbitro ICA) y Cortes Superiores en controversias contractuales, laborales, expropiatorias y reclamaciones contra multas administrativas. </p>
-            <p class="mt-auto pt-6 text-[14px] leading-[1.45] text-[#A1A1A6]">Tribunales civiles, laborales, arbitraje ICA y Cortes</p>
+            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-3">Defensa judicial y arbitrajes corporativos</h3>
+            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]">Patrocinio ante tribunales civiles, laborales, arbitrales y Cortes Superiores.</p>
+            <div><button type="button" class="more-link more-link--dark" aria-expanded="false" aria-controls="exp-1" data-open-label="Ver menos" data-closed-label="Ver más" onclick="toggleExpand(this)">Ver más</button></div>
+            <div class="expander" id="exp-1"><div class="expander-inner">
+              <div class="pt-2"><p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Patrocinio ante tribunales civiles, laborales, arbitrales (Juez Árbitro ICA) y Cortes Superiores en controversias contractuales, laborales, expropiatorias y reclamaciones contra multas administrativas. </p></div>
+              <p class="mt-4 text-[14px] leading-[1.45] text-[#A1A1A6]">Tribunales civiles, laborales, arbitraje ICA y Cortes</p>
+            </div></div>
           </article>
-          <article class="flex flex-col bg-[#22252A] rounded-lg p-8">
+          <article data-expandable class="flex flex-col bg-[#22252A] rounded-lg p-8">
             <p><span class="tag">Auditoría y cumplimiento</span></p>
-            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-4">Auditorías legales, laborales y control de riesgos</h3>
-            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Diagnóstico de pasivos contractuales, laborales y tributarios; conducción de investigaciones internas (incluida Ley Karin), saneamiento societario y diseño de marcos de control interno y cumplimiento. </p>
-            <p class="mt-auto pt-6 text-[14px] leading-[1.45] text-[#A1A1A6]">Cumplimiento laboral, control interno y due diligence</p>
+            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-3">Auditorías legales, laborales y control de riesgos</h3>
+            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]">Diagnóstico de pasivos, investigaciones internas y marcos de control interno.</p>
+            <div><button type="button" class="more-link more-link--dark" aria-expanded="false" aria-controls="exp-2" data-open-label="Ver menos" data-closed-label="Ver más" onclick="toggleExpand(this)">Ver más</button></div>
+            <div class="expander" id="exp-2"><div class="expander-inner">
+              <div class="pt-2"><p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Diagnóstico de pasivos contractuales, laborales y tributarios; conducción de investigaciones internas (incluida Ley Karin), saneamiento societario y diseño de marcos de control interno y cumplimiento. </p></div>
+              <p class="mt-4 text-[14px] leading-[1.45] text-[#A1A1A6]">Cumplimiento laboral, control interno y due diligence</p>
+            </div></div>
           </article>
-          <article class="flex flex-col bg-[#22252A] rounded-lg p-8">
+          <article data-expandable class="flex flex-col bg-[#22252A] rounded-lg p-8">
             <p><span class="tag">Vivienda y gestión inmobiliaria</span></p>
-            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-4">Planes de acompañamiento social MINVU (D.S. N° 49)</h3>
-            <div class="space-y-3 text-[15px] leading-[1.55] text-[#E5E5EA]"> <p><span class="text-white font-semibold">EP SEREMAC:</span> Ayelén I y II, Las Rocas, Los Pinares, Desierto Florido y Vista Altos del Mar (Antofagasta).</p> <p><span class="text-white font-semibold">EP Gestora Más Hogar:</span> Los Aromos y Chañares (Mejillones); Jardines del Norte y Sur, Gustavo Le Paige, Lomas, Ríos y Quebradas del Loa (Calama); Las Bandurrias (Taltal) y Alto Bellavista (Antofagasta).</p> </div>
-            <p class="mt-auto pt-6 text-[14px] leading-[1.45] text-[#A1A1A6]">Antofagasta, Mejillones, Calama y Taltal</p>
+            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-3">Planes de acompañamiento social MINVU (D.S. N° 49)</h3>
+            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]">Planes de acompañamiento social en proyectos de vivienda de Antofagasta, Mejillones, Calama y Taltal.</p>
+            <div><button type="button" class="more-link more-link--dark" aria-expanded="false" aria-controls="exp-3" data-open-label="Ver menos" data-closed-label="Ver más" onclick="toggleExpand(this)">Ver más</button></div>
+            <div class="expander" id="exp-3"><div class="expander-inner">
+              <div class="pt-2"><div class="space-y-3 text-[15px] leading-[1.55] text-[#E5E5EA]"> <p><span class="text-white font-semibold">EP SEREMAC:</span> Ayelén I y II, Las Rocas, Los Pinares, Desierto Florido y Vista Altos del Mar (Antofagasta).</p> <p><span class="text-white font-semibold">EP Gestora Más Hogar:</span> Los Aromos y Chañares (Mejillones); Jardines del Norte y Sur, Gustavo Le Paige, Lomas, Ríos y Quebradas del Loa (Calama); Las Bandurrias (Taltal) y Alto Bellavista (Antofagasta).</p> </div></div>
+              <p class="mt-4 text-[14px] leading-[1.45] text-[#A1A1A6]">Antofagasta, Mejillones, Calama y Taltal</p>
+            </div></div>
           </article>
-          <article class="flex flex-col bg-[#22252A] rounded-lg p-8">
+          <article data-expandable class="flex flex-col bg-[#22252A] rounded-lg p-8">
             <p><span class="tag">Sector público y saneamiento</span></p>
-            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-4">Regularizaciones ante SII, SERVIU, DOM y CBR</h3>
-            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Saneamiento de títulos de dominio, rectificación de deslindes, resolución de reparos registrales y copropiedades ante SII y SERVIU Región de Antofagasta, destacando <span class="text-white font-medium">Catalina Cruz</span> y <span class="text-white font-medium">Caparrosa</span>. </p>
-            <p class="mt-auto pt-6 text-[14px] leading-[1.45] text-[#A1A1A6]">SII, SERVIU, DOM y CBR</p>
+            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-3">Regularizaciones ante SII, SERVIU, DOM y CBR</h3>
+            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]">Saneamiento de títulos de dominio, deslindes y reparos registrales.</p>
+            <div><button type="button" class="more-link more-link--dark" aria-expanded="false" aria-controls="exp-4" data-open-label="Ver menos" data-closed-label="Ver más" onclick="toggleExpand(this)">Ver más</button></div>
+            <div class="expander" id="exp-4"><div class="expander-inner">
+              <div class="pt-2"><p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Saneamiento de títulos de dominio, rectificación de deslindes, resolución de reparos registrales y copropiedades ante SII y SERVIU Región de Antofagasta, destacando <span class="text-white font-medium">Catalina Cruz</span> y <span class="text-white font-medium">Caparrosa</span>. </p></div>
+              <p class="mt-4 text-[14px] leading-[1.45] text-[#A1A1A6]">SII, SERVIU, DOM y CBR</p>
+            </div></div>
           </article>
-          <article class="flex flex-col bg-[#22252A] rounded-lg p-8">
+          <article data-expandable class="flex flex-col bg-[#22252A] rounded-lg p-8">
             <p><span class="tag">Movilidad internacional</span></p>
-            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-4">Migración corporativa multinacional</h3>
-            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Permisos de trabajo y residencias para gerentes generales, gerentes de planta y sus familias en compañías mineras y energéticas: <span class="text-white font-medium">ABB Suiza</span>, <span class="text-white font-medium">Thiess Chile SpA</span> y <span class="text-white font-medium">Sierra Gorda SCM</span>. </p>
-            <p class="mt-auto pt-6 text-[14px] leading-[1.45] text-[#A1A1A6]">ABB Suiza, Thiess Chile SpA y Sierra Gorda SCM</p>
+            <h3 class="mt-5 text-[22px] font-semibold leading-[1.25] text-white mb-3">Migración corporativa multinacional</h3>
+            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]">Permisos de trabajo y residencias para gerentes y sus familias en compañías mineras y energéticas.</p>
+            <div><button type="button" class="more-link more-link--dark" aria-expanded="false" aria-controls="exp-5" data-open-label="Ver menos" data-closed-label="Ver más" onclick="toggleExpand(this)">Ver más</button></div>
+            <div class="expander" id="exp-5"><div class="expander-inner">
+              <div class="pt-2"><p class="text-[16px] leading-[1.55] text-[#E5E5EA]"> Permisos de trabajo y residencias para gerentes generales, gerentes de planta y sus familias en compañías mineras y energéticas: <span class="text-white font-medium">ABB Suiza</span>, <span class="text-white font-medium">Thiess Chile SpA</span> y <span class="text-white font-medium">Sierra Gorda SCM</span>. </p></div>
+              <p class="mt-4 text-[14px] leading-[1.45] text-[#A1A1A6]">ABB Suiza, Thiess Chile SpA y Sierra Gorda SCM</p>
+            </div></div>
           </article>
-          <article class="flex flex-col border border-white/20 rounded-lg p-8">
-            <p class="font-display text-[22px] leading-[1.35] text-white mb-4">Respaldo jurídico y técnico para proyectos inmobiliarios y de construcción.</p>
-            <p class="text-[16px] leading-[1.55] text-[#E5E5EA] mb-6">Acompañamos desarrollos inmobiliarios y contratos de obra desde los estudios de título hasta la regularización ante DOM, SERVIU, SII, Conservador de Bienes Raíces y copropiedad bajo la Ley N° 21.442.</p>
-            <div class="mt-auto"><a href="#contacto" onclick="navigateTo('contacto', event)" class="link-on-dark">Solicitar referencias en reunión</a></div>
+          <article data-expandable class="flex flex-col border border-white/20 rounded-lg p-8">
+            <p class="font-display text-[22px] leading-[1.35] text-white mb-3">Respaldo jurídico y técnico para proyectos inmobiliarios y de construcción.</p>
+            <p class="text-[16px] leading-[1.55] text-[#E5E5EA]">Desde los estudios de título hasta la regularización ante DOM, SERVIU, SII y Conservador de Bienes Raíces.</p>
+            <div><button type="button" class="more-link more-link--dark" aria-expanded="false" aria-controls="exp-6" data-open-label="Ver menos" data-closed-label="Ver más" onclick="toggleExpand(this)">Ver más</button></div>
+            <div class="expander" id="exp-6"><div class="expander-inner"><p class="pt-2 text-[16px] leading-[1.55] text-[#E5E5EA]">Acompañamos desarrollos inmobiliarios y contratos de obra desde los estudios de título hasta la regularización ante DOM, SERVIU, SII, Conservador de Bienes Raíces y copropiedad bajo la Ley N° 21.442.</p></div></div>
+            <div class="pt-3"><a href="#contacto" onclick="navigateTo('contacto', event)" class="link-on-dark">Solicitar referencias en reunión</a></div>
           </article>
         </div>
       </div>
@@ -308,18 +330,18 @@
           <p class="lg:col-span-5 text-[17px] leading-[1.55] text-charcoal">Acompañamiento legal permanente a compañías mineras, constructoras, inmobiliarias, entidades patrocinantes y prestadores de servicios industriales.</p>
         </div>
         <ul class="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E4E4E5]">
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">ABB Suiza</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Thiess Chile SpA</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Sierra Gorda SCM</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">EP SEREMAC</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">EP Gestora Más Hogar</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Constructora Guzmán y Larraín</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Inmobiliaria Aconcagua</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Constructora Almagro</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Inmobiliaria Pocuro</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Constructora Santa Beatriz</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Constructora Loga</li>
-          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] text-charcoalDark">Servicios Industriales del Norte</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-crimson text-white lg:bg-crimson lg:text-white">ABB Suiza</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-white text-charcoalDark lg:bg-white lg:text-charcoalDark">Thiess Chile SpA</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-white text-charcoalDark lg:bg-crimson lg:text-white">Sierra Gorda SCM</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-crimson text-white lg:bg-white lg:text-charcoalDark">EP SEREMAC</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-crimson text-white lg:bg-white lg:text-charcoalDark">EP Gestora Más Hogar</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-white text-charcoalDark lg:bg-crimson lg:text-white">Constructora Guzmán y Larraín</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-white text-charcoalDark lg:bg-white lg:text-charcoalDark">Inmobiliaria Aconcagua</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-crimson text-white lg:bg-crimson lg:text-white">Constructora Almagro</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-crimson text-white lg:bg-crimson lg:text-white">Inmobiliaria Pocuro</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-white text-charcoalDark lg:bg-white lg:text-charcoalDark">Constructora Santa Beatriz</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-white text-charcoalDark lg:bg-crimson lg:text-white">Constructora Loga</li>
+          <li class="border-r border-b border-[#E4E4E5] px-6 py-9 min-h-[120px] flex items-center justify-center text-center font-display text-[19px] sm:text-[20px] leading-[1.3] bg-crimson text-white lg:bg-white lg:text-charcoalDark">Servicios Industriales del Norte</li>
           </ul>
         <div class="mt-14 max-w-[40em]">
           <p class="font-display text-[22px] leading-[1.3] text-charcoalDark mb-2">Asesoría corporativa bajo estricta reserva profesional.</p>
@@ -328,7 +350,116 @@
       </div>
     </section>
 
-    <section id="faq" class="bg-stoneLight py-16 sm:py-28">
+    <section id="noticias" class="bg-stoneLight py-16 sm:py-28">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-x-16 gap-y-6 items-end">
+          <h2 class="lg:col-span-7 h-section text-charcoalDark">Noticias y novedades</h2>
+          <p class="lg:col-span-5 text-[17px] leading-[1.55] text-charcoal">Artículos y análisis publicados en medios y estudios jurídicos sobre derecho corporativo, laboral y de la construcción. Enlaces a medios externos.</p>
+        </div>
+        <div class="news-controls mt-10 flex flex-wrap items-end gap-x-6 gap-y-4">
+          <div class="w-full sm:w-[320px]">
+            <label for="newsSearch" class="sr-only">Buscar por palabra clave</label>
+            <input id="newsSearch" type="search" autocomplete="off" placeholder="Buscar por palabra clave..." class="corp-input w-full px-4 text-[16px] text-charcoalDark placeholder:text-[#6b6b6b]" />
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar noticias por tema">
+            <button type="button" data-news-filter="all" class="filter-pill is-active px-5 text-[14px] font-medium cursor-pointer" aria-pressed="true">Todas</button>
+            <button type="button" data-news-filter="corporativo" class="filter-pill px-5 text-[14px] font-medium cursor-pointer" aria-pressed="false">Derecho corporativo</button>
+            <button type="button" data-news-filter="laboral" class="filter-pill px-5 text-[14px] font-medium cursor-pointer" aria-pressed="false">Derecho laboral</button>
+            <button type="button" data-news-filter="inmobiliario" class="filter-pill px-5 text-[14px] font-medium cursor-pointer" aria-pressed="false">Construcción e inmobiliario</button>
+            </div>
+          <div class="flex items-center gap-3 sm:ml-auto">
+            <label for="newsSort" class="text-[15px] text-charcoal">Ordenar por</label>
+            <select id="newsSort" class="corp-input px-4 text-[16px] text-charcoalDark"><option value="recent">Más recientes</option><option value="old">Más antiguas</option></select>
+          </div>
+        </div>
+        <p id="newsEmpty" role="status" class="hidden mt-8 text-[17px] text-charcoal">No hay noticias que coincidan con la búsqueda.</p>
+        <ul id="newsList" class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <li class="news-item" data-cat="inmobiliario" data-date="2026-12-01" data-search="administradores de condominios podran emitir certificados de residencia camara de diputadas y diputados construccion e inmobiliario">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M170 500V260L400 138L630 260V500Z"/><path d="M170 380H630"/><rect x="210" y="296" width="64" height="56"/><rect x="526" y="296" width="64" height="56"/><rect x="236" y="412" width="70" height="88"/><path d="M440 500H474V468H508V436H542V404H576V380" /><path d="M100 500H700"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M170 260L400 138L630 260"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Construcción e inmobiliario</span><span class="text-[14px] text-muted"><time datetime="2026-12-01">1 dic 2026</time>, Cámara de Diputadas y Diputados</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">Administradores de condominios podrán emitir certificados de residencia</h3>
+                <div class="mt-auto pt-4"><a href="https://www.camara.cl/cms/2026/12/01/administradores-de-condominios-podran-emitir-certificados-de-residencia/" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «Administradores de condominios podrán emitir certificados de residencia» en Cámara de Diputadas y Diputados (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="corporativo" data-date="2026-11-18" data-search="mas poder, menos responsabilidad? la reforma al mercado de capitales y su efecto en las sociedades anonimas ciper derecho corporativo">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="110" y="270" width="150" height="230"/><path d="M110 310H260M110 350H260M110 390H260M110 430H260M110 470H260M150 270V500M190 270V500M230 270V500" stroke-opacity=".35"/><rect x="300" y="160" width="180" height="340"/><path d="M300 200H480M300 240H480M300 280H480M300 320H480M300 360H480M300 400H480M300 440H480M300 480H480M340 160V500M380 160V500M420 160V500M460 160V500" stroke-opacity=".35"/><rect x="520" y="230" width="170" height="270"/><path d="M520 270H690M520 310H690M520 350H690M520 390H690M520 430H690M520 470H690M560 230V500M600 230V500M640 230V500M680 230V500" stroke-opacity=".35"/><path d="M70 500H730"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M390 160V92"/><circle cx="390" cy="82" r="8"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Derecho corporativo</span><span class="text-[14px] text-muted"><time datetime="2026-11-18">18 nov 2026</time>, CIPER</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">¿Más poder, menos responsabilidad? La reforma al mercado de capitales y su efecto en las sociedades anónimas</h3>
+                <div class="mt-auto pt-4"><a href="https://ciperchile.cl/2026/11/18/mas-poder-menos-responsabilidad-la-reforma-al-mercado-de-capitales-y-su-efecto-en-las-sociedades-anonimas/" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «¿Más poder, menos responsabilidad? La reforma al mercado de capitales y su efecto en las sociedades anónimas» en CIPER (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="corporativo" data-date="" data-search="megarreforma tributaria en chile: cambios, reactivacion economica y el reto del compliance lexlatin derecho corporativo">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M400 150V470M320 470H480M300 492H500"/><path d="M240 190H560"/><path d="M240 190L190 334M240 190L290 334M180 334H300Q240 386 180 334Z"/><path d="M560 190L510 334M560 190L610 334M500 334H620Q560 386 500 334Z"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="400" cy="190" r="13"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Derecho corporativo</span><span class="text-[14px] text-muted">LexLatin</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">Megarreforma tributaria en Chile: cambios, reactivación económica y el reto del compliance</h3>
+                <div class="mt-auto pt-4"><a href="https://lexlatin.com/reportajes/megrreforma-tributaria-chile-cambios-reactivacion-economica-compliance" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «Megarreforma tributaria en Chile: cambios, reactivación económica y el reto del compliance» en LexLatin (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="corporativo" data-date="" data-search="proyecto de ley de reconstruccion 2026: reforma al impuesto a la renta cuatrecasas derecho corporativo">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="400" cy="300" r="140"/><circle cx="400" cy="300" r="60" stroke-dasharray="6 9"/><path d="M400 130V470M230 300H570"/><path d="M300 200L500 400"/><path d="M230 520H570M230 508V532M570 508V532"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M472 300A72 72 0 0 0 451 249"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Derecho corporativo</span><span class="text-[14px] text-muted">Cuatrecasas</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">Proyecto de Ley de Reconstrucción 2026: Reforma al Impuesto a la Renta</h3>
+                <div class="mt-auto pt-4"><a href="https://www.cuatrecasas.com/es/latam/fiscalidad/art/proyecto-ley-reconstruccion-2026-reforma-impuesto-renta" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «Proyecto de Ley de Reconstrucción 2026: Reforma al Impuesto a la Renta» en Cuatrecasas (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="inmobiliario" data-date="" data-search="ley n 21.826: nuevos estandares para urbanizacion y edificacion cuatrecasas construccion e inmobiliario">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M110 500H690"/><rect x="140" y="300" width="520" height="200"/><path d="M140 276H660"/><rect x="172" y="344" width="40" height="72"/><rect x="232" y="344" width="40" height="72"/><rect x="528" y="344" width="40" height="72"/><rect x="588" y="344" width="40" height="72"/><path d="M340 500V404A60 60 0 0 1 460 404V500"/><path d="M400 300V128"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M400 128H478V170H400"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Construcción e inmobiliario</span><span class="text-[14px] text-muted">Cuatrecasas</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">Ley N° 21.826: nuevos estándares para urbanización y edificación</h3>
+                <div class="mt-auto pt-4"><a href="https://www.cuatrecasas.com/es/latam/publico/art/ley-21-826-estandares-urbanizacion-edificacion" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «Ley N° 21.826: nuevos estándares para urbanización y edificación» en Cuatrecasas (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="inmobiliario" data-date="" data-search="ley 21.842 ley valentin: nueva obligacion de medidas de seguridad cuatrecasas construccion e inmobiliario">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M150 500H650M180 478H620M210 456H590"/><rect x="225" y="250" width="30" height="206"/><rect x="291" y="250" width="30" height="206"/><rect x="357" y="250" width="30" height="206"/><rect x="423" y="250" width="30" height="206"/><rect x="489" y="250" width="30" height="206"/><rect x="555" y="250" width="30" height="206"/><path d="M190 250H610V226H190Z"/><path d="M190 226L400 120L610 226Z"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="400" cy="180" r="16"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Construcción e inmobiliario</span><span class="text-[14px] text-muted">Cuatrecasas</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">Ley 21.842 “Ley Valentín”: nueva obligación de medidas de seguridad</h3>
+                <div class="mt-auto pt-4"><a href="https://www.cuatrecasas.com/es/latam/mercantil/art/ley-21-842-ley-valentin-nueva-obligacion-medidas-seguridad" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «Ley 21.842 “Ley Valentín”: nueva obligación de medidas de seguridad» en Cuatrecasas (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="laboral" data-date="" data-search="40 horas: la mirada de los expertos sobre los nuevos dictamenes de la direccion del trabajo diario financiero derecho laboral">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="250" y="230" width="300" height="140" rx="10"/><rect x="292" y="186" width="56" height="30" rx="8"/><rect x="292" y="384" width="56" height="30" rx="8"/><rect x="452" y="186" width="56" height="30" rx="8"/><rect x="452" y="384" width="56" height="30" rx="8"/><rect x="196" y="272" width="30" height="56" rx="8"/><rect x="574" y="272" width="30" height="56" rx="8"/><rect x="300" y="266" width="76" height="52"/><path d="M312 282H364M312 296H352"/><path d="M110 470H690" stroke-opacity=".35"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><rect x="372" y="186" width="56" height="30" rx="8"/><path d="M470 330H520"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Derecho laboral</span><span class="text-[14px] text-muted">Diario Financiero</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">40 horas: la mirada de los expertos sobre los nuevos dictámenes de la Dirección del Trabajo</h3>
+                <div class="mt-auto pt-4"><a href="https://www.df.cl/economia-y-politica/laboral-personas/40-horas-la-mirada-de-los-expertos-sobre-los-nuevos-dictamenes-de-la" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «40 horas: la mirada de los expertos sobre los nuevos dictámenes de la Dirección del Trabajo» en Diario Financiero (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="news-item" data-cat="laboral" data-date="" data-search="las definiciones y ejes centrales del reglamento de la ley karin, aprobado por la contraloria diario financiero derecho laboral">
+            <article class="flex h-full flex-col bg-white rounded-lg overflow-hidden">
+              <figure class="illus aspect-[16/9]" style="border-radius:0"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="illus-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><path d="M0 0V600M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M0 0H800M0 40H800M0 80H800M0 120H800M0 160H800M0 200H800M0 240H800M0 280H800M0 320H800M0 360H800M0 400H800M0 440H800M0 480H800M0 520H800M0 560H800M0 600H800" stroke="#FFFFFF" stroke-opacity=".06" fill="none"/><g fill="none" stroke="#F5F5F7" stroke-opacity=".78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M130 490H260V420H360V350H460V280H560V210H680"/><path d="M130 490H680" stroke-opacity=".35"/></g><g fill="none" stroke="#991B1E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M170 450L330 320L520 236"/><path d="M498 222L524 234L506 256"/></g></svg></figure>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="tag">Derecho laboral</span><span class="text-[14px] text-muted">Diario Financiero</span></p>
+                <h3 class="mt-4 text-[19px] font-semibold leading-[1.3] text-charcoalDark">Las definiciones y ejes centrales del reglamento de la Ley Karin, aprobado por la Contraloría</h3>
+                <div class="mt-auto pt-4"><a href="https://www.df.cl/economia-y-politica/laboral-personas/las-definiciones-y-ejes-centrales-del-reglamento-de-la-ley-karin" target="_blank" rel="noopener noreferrer" class="text-link">Leer más<span class="sr-only"> sobre «Las definiciones y ejes centrales del reglamento de la Ley Karin, aprobado por la Contraloría» en Diario Financiero (se abre en una pestaña nueva)</span></a></div>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <div class="mt-8 text-center"><button id="newsMore" type="button" class="more-link news-more" aria-expanded="false" data-open-label="Ver menos" data-closed-label="Ver más">Ver más</button></div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-white py-16 sm:py-28">
       <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
         <div class="grid lg:grid-cols-12 gap-x-16 gap-y-10 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28">
@@ -386,7 +517,7 @@
       </div>
     </section>
 
-    <section id="contacto" aria-label="Contacto confidencial" class="bg-white py-16 sm:py-28">
+    <section id="contacto" aria-label="Contacto confidencial" class="bg-stoneLight pt-16 sm:pt-28 pb-10 sm:pb-12">
       <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
         <div class="grid lg:grid-cols-12 gap-x-16 gap-y-12 items-start">
           <div class="lg:col-span-5">
@@ -403,7 +534,7 @@
             <div class="mt-6"><a href="#faq" onclick="navigateTo('faq', event)" class="text-link">Revisar preguntas frecuentes</a></div>
           </div>
           <div class="lg:col-span-7">
-            <div id="contactFormCard" class="bg-stoneLight rounded-2xl p-8 sm:p-10">
+            <div id="contactFormCard" class="bg-white rounded-xl p-8 sm:p-10">
 
                 <div id="formErrorBanner" class="hidden mb-6 p-4 border-l-2 border-crimson bg-crimson/5 text-sm text-crimson font-medium" role="alert"></div>
 
@@ -535,7 +666,7 @@
                 </form>
 
                 <!-- Comprobante -->
-                <div id="formConfirmationBanner" class="hidden space-y-5 bg-white rounded-xl p-6">
+                <div id="formConfirmationBanner" class="hidden space-y-5 bg-stoneLight rounded-xl p-6">
                   <div class="border-l-2 border-crimson pl-5">
                     <p id="confirmStatusLabel" class="eyebrow mb-1">
                       Consulta recibida
@@ -604,11 +735,11 @@
           <p class="text-[15px] font-semibold text-white mb-3">Navegación</p>
           <ul class="grid grid-cols-2 gap-x-4 text-[15px]">
             <li><a href="#inicio" onclick="navigateTo('inicio', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Inicio</a></li>
-            <li><a href="#estudio" onclick="navigateTo('estudio', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">El estudio</a></li>
+            <li><a href="quienes-somos.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">¿Quiénes somos?</a></li>
             <li><a href="servicios.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Servicios jurídicos</a></li>
-            <li><a href="equipo.html" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Equipo profesional</a></li>
             <li><a href="#experiencia" onclick="navigateTo('experiencia', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Experiencia</a></li>
             <li><a href="#clientes" onclick="navigateTo('clientes', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Clientes</a></li>
+            <li><a href="#noticias" onclick="navigateTo('noticias', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Noticias</a></li>
             <li><a href="#faq" onclick="navigateTo('faq', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Preguntas frecuentes</a></li>
             <li><a href="#contacto" onclick="navigateTo('contacto', event)" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Contacto</a></li>
             </ul>

@@ -178,3 +178,8 @@
     .site-footer { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #D1D1D6; }
     .site-footer-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
     .site-footer-veil { position: absolute; inset: 0; z-index: -1; background: rgba(24, 26, 29, 0.86); }
+
+    .more-link--dark { color: var(--on-dark); }
+    @media (hover: hover) and (pointer: fine) { .more-link.more-link--dark:hover { color: #FFFFFF; } }
+    html:not(.js) .news-controls, html:not(.js) .news-more { display: none; }
+    .illus > .photo { z-index: 1; }
