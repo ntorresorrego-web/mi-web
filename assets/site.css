@@ -187,7 +187,8 @@
 
     /* ============ Aparición suave al desplazarse ============ */
     @media (prefers-reduced-motion: no-preference) {
-      .reveal-ready .rv { opacity: 0; transform: translateY(12px); transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
-      .reveal-ready .rv.is-in { opacity: 1; transform: none; }
+      /* La transición se declara solo en el estado final: al ocultar los bloques no hay desvanecimiento inicial (evita parpadeos). */
+      .reveal-ready .rv { opacity: 0; transform: translateY(24px); }
+      .reveal-ready .rv.is-in { opacity: 1; transform: none; transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
     }
     @media print { .reveal-ready .rv { opacity: 1 !important; transform: none !important; } }

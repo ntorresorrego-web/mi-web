@@ -388,32 +388,37 @@
 
     // -----------------------------------------------------------------------
     // 9. APARICIÓN SUAVE AL DESPLAZARSE
-    //    Opacidad y 12 px de desplazamiento, 260 ms por elemento, con un escalonado corto entre hermanos.
+    //    Opacidad y 24 px de desplazamiento, 900 ms por elemento, con una espera inicial de 160 ms
+    //    y un escalonado de 140 ms entre los elementos que entran juntos a la pantalla.
     //    Mejora progresiva: la clase que oculta se agrega justo antes de observar; si algo falla, todo queda visible.
     //    Sin efecto con "reducir movimiento". Nunca en la portada, el encabezado ni el pie.
     // -----------------------------------------------------------------------
     (function () {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const BASE = 160, STEP = 140, MAX_STEPS = 4, DURATION = 900;
       const targets = [];
       document.querySelectorAll('main > section:not(#inicio) > div > *').forEach((block) => {
         if (block.hasAttribute('data-stagger')) {
-          Array.from(block.children).forEach((child, i) => targets.push([child, i]));
+          Array.from(block.children).forEach((child) => targets.push(child));
         } else {
-          targets.push([block, 0]);
+          targets.push(block);
         }
       });
       if (!targets.length) return;
-      targets.forEach(([el, i]) => { el.classList.add('rv'); el.style.setProperty('--rv-d', Math.min(i, 5) * 70 + 'ms'); });
+      targets.forEach((el) => el.classList.add('rv'));
       document.documentElement.classList.add('reveal-ready');
+      // Al terminar la aparición se retira la clase, para que el efecto no retrase después otros movimientos (por ejemplo, al pulsar una tarjeta).
+      const release = (el) => { el.classList.remove('rv', 'is-in'); el.style.removeProperty('--rv-d'); };
       const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
+        entries.filter((e) => e.isIntersecting).sort((a, b) => (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1).forEach((entry, n) => {
+          const el = entry.target, delay = BASE + Math.min(n, MAX_STEPS) * STEP;
+          el.style.setProperty('--rv-d', delay + 'ms');
+          el.classList.add('is-in');
+          io.unobserve(el);
+          setTimeout(() => release(el), delay + DURATION + 150);
         });
-      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-      targets.forEach(([el]) => io.observe(el));
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      targets.forEach((el) => io.observe(el));
     })();
 
   // Funciones usadas desde atributos onclick del HTML
