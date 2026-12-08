@@ -5,7 +5,7 @@
     //    (el CSS define el desplazamiento suave y "scroll-margin-top" compensa el encabezado fijo).
     //    En Servicios y Equipo, los mismos enlaces llevan a la página principal.
     // -----------------------------------------------------------------------
-    const SECTION_IDS = ['inicio', 'estudio', 'experiencia', 'clientes', 'noticias', 'faq', 'contacto'];
+    const SECTION_IDS = ['inicio', 'estudio', 'clientes', 'noticias', 'faq', 'contacto'];
 
     // Servicios y Quiénes somos son páginas propias: los enlaces antiguos (/#servicios, /#equipo) se redirigen.
     if (location.hash === '#equipo' && !document.getElementById('equipo')) location.replace('nuestro-equipo.html');
