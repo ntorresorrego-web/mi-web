@@ -391,13 +391,13 @@
     //    Opacidad y 24 px de desplazamiento, 900 ms por elemento, con una espera inicial de 160 ms
     //    y un escalonado de 140 ms entre los elementos que entran juntos a la pantalla.
     //    Mejora progresiva: la clase que oculta se agrega justo antes de observar; si algo falla, todo queda visible.
-    //    Sin efecto con "reducir movimiento". Nunca en la portada, el encabezado ni el pie.
+    //    Sin efecto con "reducir movimiento". Nunca en la portada ni en la cabecera de cada página (primera sección), el encabezado ni el pie.
     // -----------------------------------------------------------------------
     (function () {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const BASE = 160, STEP = 140, MAX_STEPS = 4, DURATION = 900;
       const targets = [];
-      document.querySelectorAll('main > section:not(#inicio) > div > *').forEach((block) => {
+      document.querySelectorAll('main > section:not(:first-of-type) > div > *').forEach((block) => {
         if (block.hasAttribute('data-stagger')) {
           Array.from(block.children).forEach((child) => targets.push(child));
         } else {
