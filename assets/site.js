@@ -421,6 +421,126 @@
       targets.forEach((el) => io.observe(el));
     })();
 
+    // -----------------------------------------------------------------------
+    // 10. COOKIES Y PRIVACIDAD
+    //    Aviso inferior (Personalizar, Rechazar, Aceptar todo) y cuadro de preferencias por categoría.
+    //    Hoy el sitio no usa cookies funcionales, analíticas ni de publicidad: esas categorías quedan
+    //    desactivadas y solo se activarían con autorización. La elección se guarda en localStorage
+    //    (versión y fecha); si el navegador lo impide, se mantiene solo durante la visita.
+    //    Para condicionar un servicio futuro: window.tmaConsent.allowed('analytics') y el evento "tma:consent".
+    // -----------------------------------------------------------------------
+    (function () {
+      const KEY = 'tmaConsent', VERSION = 1, MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+      const CATS = ['functional', 'analytics', 'advertising'];
+      let memory = null;
+
+      function read() {
+        let raw = null;
+        try { raw = localStorage.getItem(KEY); } catch (e) { return memory; }
+        if (!raw) return memory;
+        try {
+          const c = JSON.parse(raw);
+          if (c && c.v === VERSION && typeof c.ts === 'number' && Date.now() - c.ts < MAX_AGE) return c;
+        } catch (e) {}
+        return null;
+      }
+      function write(choice) {
+        const c = { v: VERSION, ts: Date.now(), functional: !!choice.functional, analytics: !!choice.analytics, advertising: !!choice.advertising };
+        memory = c;
+        try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent('tma:consent', { detail: c })); } catch (e) {}
+        return c;
+      }
+
+      const CATEGORY_TEXT = [
+        ['functional', 'Funcionales', 'Permitirían recordar elecciones de su visita, como preferencias de visualización. El sitio no las utiliza actualmente.'],
+        ['analytics', 'Analíticas', 'Permitirían medir de forma agregada cómo se usa el sitio para mejorarlo. El sitio no las utiliza actualmente.'],
+        ['advertising', 'Publicidad', 'Permitirían mostrar y medir publicidad. El sitio no las utiliza actualmente.']
+      ];
+      const supportsDialog = typeof HTMLDialogElement === 'function';
+      let banner = null, dialog = null;
+
+      function closeBanner() { if (banner) { banner.remove(); banner = null; } }
+
+      function buildBanner() {
+        banner = document.createElement('section');
+        banner.className = 'ck-banner';
+        banner.setAttribute('aria-label', 'Aviso de cookies');
+        banner.innerHTML =
+          '<div><p class="ck-banner-title">Cookies y privacidad</p>' +
+          '<p class="ck-banner-text">Este sitio utiliza solo el almacenamiento necesario para funcionar. Las cookies funcionales, analíticas y de publicidad permanecen desactivadas salvo que usted las autorice. Puede cambiar su elección en cualquier momento desde el pie de página.</p></div>' +
+          '<div class="ck-banner-actions">' +
+          (supportsDialog ? '<button type="button" class="ck-btn ck-btn--line" data-ck="customize">Personalizar</button>' : '') +
+          '<button type="button" class="ck-btn ck-btn--solid" data-ck="reject">Rechazar</button>' +
+          '<button type="button" class="ck-btn ck-btn--solid" data-ck="accept">Aceptar todo</button></div>';
+        banner.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-ck]');
+          if (!b) return;
+          const a = b.getAttribute('data-ck');
+          if (a === 'customize') openDialog();
+          else { write({ functional: a === 'accept', analytics: a === 'accept', advertising: a === 'accept' }); closeBanner(); }
+        });
+        document.body.appendChild(banner);
+      }
+
+      function buildDialog() {
+        dialog = document.createElement('dialog');
+        dialog.className = 'ck-dialog';
+        dialog.setAttribute('aria-labelledby', 'ckTitle');
+        const rows = CATEGORY_TEXT.map(([id, name, text]) =>
+          '<div class="ck-cat"><div><h3 id="ckN-' + id + '">' + name + '</h3><p id="ckD-' + id + '">' + text + '</p></div>' +
+          '<label class="ck-switch"><input type="checkbox" role="switch" data-cat="' + id + '" aria-labelledby="ckN-' + id + '" aria-describedby="ckD-' + id + '" /><span class="ck-track" aria-hidden="true"></span></label></div>').join('');
+        dialog.innerHTML =
+          '<div class="ck-head"><h2 id="ckTitle">Personalizar preferencias de cookies</h2>' +
+          '<button type="button" class="ck-close" data-ck="close" aria-label="Cerrar sin guardar cambios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+          '<div class="ck-body"><p class="ck-intro">Puede elegir qué categorías permitir y modificar su elección cuando lo desee. Hoy el sitio no utiliza cookies funcionales, analíticas ni de publicidad; si se incorporan, solo se activarán con su autorización. Desactivarlas no afecta el uso del sitio.</p>' +
+          '<div class="ck-cat"><div><h3>Necesarias</h3><p>Son indispensables para que el sitio funcione. Guardan su elección sobre cookies y, durante la visita, la materia que selecciona en Servicios o en un perfil para completar el formulario de contacto.</p></div><span class="ck-always">Siempre activas</span></div>' +
+          rows + '</div>' +
+          '<div class="ck-foot"><button type="button" class="ck-btn ck-btn--line" data-ck="save">Guardar preferencias</button>' +
+          '<button type="button" class="ck-btn ck-btn--solid" data-ck="reject">Rechazar</button>' +
+          '<button type="button" class="ck-btn ck-btn--solid" data-ck="accept">Aceptar todo</button></div>';
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) { dialog.close(); return; }
+          const b = e.target.closest('[data-ck]');
+          if (!b) return;
+          const a = b.getAttribute('data-ck');
+          if (a === 'close') { dialog.close(); return; }
+          const set = {};
+          CATS.forEach((c) => { const i = dialog.querySelector('[data-cat="' + c + '"]'); set[c] = a === 'accept' ? true : a === 'reject' ? false : i.checked; });
+          write(set); closeBanner(); dialog.close();
+        });
+        document.body.appendChild(dialog);
+      }
+
+      function openDialog() {
+        if (!supportsDialog) return;
+        if (!dialog) buildDialog();
+        const c = read() || {};
+        CATS.forEach((k) => { dialog.querySelector('[data-cat="' + k + '"]').checked = !!c[k]; });
+        if (!dialog.open) dialog.showModal();
+      }
+
+      function addFooterLink() {
+        const footer = document.querySelector('footer');
+        if (!footer || !supportsDialog) return;
+        const copy = Array.from(footer.querySelectorAll('p')).find((p) => p.textContent.indexOf('©') !== -1);
+        const row = copy ? copy.parentElement : footer;
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'ck-footer-link'; btn.textContent = 'Preferencias de cookies';
+        btn.addEventListener('click', openDialog);
+        row.appendChild(btn);
+      }
+
+      window.tmaConsent = {
+        get: () => { const c = read(); return c ? { functional: c.functional, analytics: c.analytics, advertising: c.advertising } : null; },
+        allowed: (cat) => { const c = read(); return !!(c && c[cat]); },
+        open: openDialog
+      };
+
+      addFooterLink();
+      if (!read()) buildBanner();
+    })();
+
   // Funciones usadas desde atributos onclick del HTML
   Object.assign(window, { navigateTo, toggleExpand, filterServices, selectAreaAndContact, toggleMobileMenu, closeMobileMenu, handleContactSubmit, sendReceiptViaMailto, copyReceiptText, resetContactForm });
 })();

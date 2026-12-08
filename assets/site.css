@@ -192,3 +192,72 @@
       .reveal-ready .rv.is-in { opacity: 1; transform: none; transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
     }
     @media print { .reveal-ready .rv { opacity: 1 !important; transform: none !important; } }
+
+    /* ============ Cookies: aviso inferior y cuadro de preferencias ============ */
+    .ck-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .ck-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 22px;
+      border-radius: 980px; border: 1px solid var(--ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease-out);
+    }
+    .ck-btn:active { transform: scale(0.97); }
+    .ck-btn--solid { background: var(--ink); color: #FFFFFF; }
+    .ck-btn--line { background: #FFFFFF; color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .ck-btn--solid:hover { background: #000000; }
+      .ck-btn--line:hover { background: var(--stone); }
+    }
+    .ck-banner {
+      position: fixed; z-index: 40; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 1040px;
+      display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #FFFFFF; color: var(--text);
+      border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(24, 26, 29, 0.10);
+    }
+    .ck-banner[hidden] { display: none; }
+    .ck-banner-title { margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .ck-banner-text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+    .ck-banner-actions { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 768px) {
+      .ck-banner { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 20px 24px; }
+      .ck-banner-actions { flex-direction: row; flex-shrink: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ck-banner { animation: ck-in 320ms var(--ease-out) both; }
+      @keyframes ck-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    }
+    @media print { .ck-banner, .ck-dialog, .ck-footer-link { display: none !important; } }
+
+    .ck-dialog {
+      padding: 0; border: 0; border-radius: 12px; width: min(640px, calc(100vw - 32px)); max-height: min(720px, calc(100vh - 32px));
+      background: #FFFFFF; color: var(--text); overflow: hidden;
+    }
+    .ck-dialog[open] { display: flex; flex-direction: column; }
+    .ck-dialog::backdrop { background: rgba(24, 26, 29, 0.5); }
+    .ck-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 16px 16px 24px; border-bottom: 1px solid var(--line); }
+    .ck-head h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+    .ck-close {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+      background: transparent; color: var(--ink); cursor: pointer; transition: background-color 160ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) { .ck-close:hover { background: var(--stone); } }
+    .ck-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px; }
+    .ck-intro { margin: 0 0 16px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+    .ck-cat { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 20px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .ck-cat h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 1.3; font-family: var(--font-body); }
+    .ck-cat p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
+    .ck-always { flex-shrink: 0; align-self: flex-start; padding: 4px 10px; border-radius: 980px; background: var(--stone); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .ck-switch { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 56px; min-height: 44px; margin-top: -8px; cursor: pointer; }
+    .ck-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .ck-track { position: relative; display: block; width: 44px; height: 26px; border-radius: 980px; background: #8E8E93; transition: background-color 180ms var(--ease); pointer-events: none; }
+    .ck-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; transition: transform 180ms var(--ease-out); }
+    .ck-switch input:checked + .ck-track { background: var(--accent); }
+    .ck-switch input:checked + .ck-track::after { transform: translateX(18px); }
+    .ck-switch input:focus-visible + .ck-track { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .ck-foot { display: flex; flex-direction: column; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--line); background: #FFFFFF; }
+    @media (min-width: 640px) { .ck-foot { flex-direction: row; justify-content: flex-end; } }
+    @media (max-width: 479px) { .ck-cat { padding: 14px 16px; } .ck-body { padding: 16px; } .ck-head { padding-left: 16px; } .ck-foot { padding: 16px; } }
+    .ck-footer-link {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap;
+    }
+    @media (hover: hover) and (pointer: fine) { .ck-footer-link:hover { color: #FFFFFF; } }
+    footer .ck-footer-link:focus-visible { outline-color: #FFFFFF; }
