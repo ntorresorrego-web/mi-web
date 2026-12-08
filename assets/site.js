@@ -7,6 +7,11 @@
     // -----------------------------------------------------------------------
     const SECTION_IDS = ['inicio', 'estudio', 'experiencia', 'clientes', 'faq', 'contacto'];
 
+    // Servicios y Equipo ahora son páginas propias: los enlaces antiguos (/#servicios, /#equipo) se redirigen.
+    if (document.getElementById('inicio') && (location.hash === '#servicios' || location.hash === '#equipo')) {
+      location.replace(location.hash.slice(1) + '.html');
+    }
+
     function navigateTo(sectionId, event = null) {
       const target = SECTION_IDS.includes(sectionId) ? document.getElementById(sectionId) : null;
       if (!target) return; // fuera de la página principal el enlace funciona con su dirección normal
@@ -20,21 +25,26 @@
     }
 
     // Al llegar con una dirección como index.html#estudio, el navegador salta al ancla antes de que
-    // terminen de aplicarse los estilos y la tipografía; después el diseño se mueve. Se vuelve a
-    // posicionar una sola vez al terminar la carga, salvo que la persona ya haya empezado a desplazarse.
+    // terminen de aplicarse los estilos, la tipografía y las imágenes; después el diseño puede moverse.
+    // Durante los primeros segundos, cada cambio de altura de la página reposiciona en la sección pedida,
+    // salvo que la persona ya haya empezado a desplazarse.
     (function () {
       let moved = false;
       ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, () => { moved = true; }, { passive: true, once: true }));
+      const hashId = decodeURIComponent(location.hash.slice(1));
+      if (!SECTION_IDS.includes(hashId)) return;
       const settle = () => {
         if (moved) return;
-        const id = decodeURIComponent(location.hash.slice(1));
-        const target = SECTION_IDS.includes(id) ? document.getElementById(id) : null;
+        const target = document.getElementById(hashId);
         if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
       };
-      window.addEventListener('load', () => {
-        settle();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
-      });
+      window.addEventListener('load', settle);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(settle);
+        ro.observe(document.body);
+        setTimeout(() => ro.disconnect(), 3000);
+      }
     })();
 
     function setActiveNav(id) {

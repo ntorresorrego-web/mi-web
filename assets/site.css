@@ -157,6 +157,12 @@
     .member-veil-open { position: absolute; inset: 0; background: rgba(15, 17, 19, 0.9); opacity: 0; transition: opacity 260ms var(--ease-out); }
     .js .member[data-open] .member-veil-open, html:not(.js) .member-veil-open { opacity: 1; }
     .member-body { position: relative; z-index: 2; padding: 20px; }
+    /* La sombra se ancla al bloque de texto (no a la altura de la tarjeta): nombre y cargo siempre sobre fondo oscuro,
+       aunque la fotografía sea clara. Se extiende 90 px sobre el texto y se desvanece solo ahí. */
+    .member-body::before {
+      content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: -90px; pointer-events: none;
+      background: linear-gradient(to top, rgba(15, 17, 19, 0.94) 0, rgba(15, 17, 19, 0.94) calc(100% - 90px), rgba(15, 17, 19, 0) 100%);
+    }
     .member-toggle {
       display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px;
       background: var(--accent); color: #FFFFFF; font-size: 14px; font-weight: 600; margin-top: 12px;
